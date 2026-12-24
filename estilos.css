@@ -1,0 +1,109 @@
+/* LETRA */
+@font-face {
+  font-family: Archivo;
+  src: url(fuentes/archivo.woff2);
+  font-weight: 100 900;
+}
+
+/* GENERAL */
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 17px/1.45 Archivo, sans-serif; color: #14204a; background: white; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid #1b3a9e; outline-offset: 3px; }
+h1, h2, h3 { font-weight: 780; letter-spacing: -.02em; line-height: 1.06; }
+.telefono { font-weight: 700; white-space: nowrap; }
+.boton {
+  display: inline-block;
+  background: #ffb61e;
+  color: #14204a;
+  font-weight: 750;
+  font-size: 18px;
+  padding: 17px 28px;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+.boton:hover { background: #ffc64d; }
+
+/* MENÚ DE ARRIBA */
+header { display: flex; align-items: center; gap: 34px; padding: 14px max(48px, calc(50vw - 560px)); }
+header img { height: 54px; }
+header nav { display: flex; gap: 30px; margin: auto; font-weight: 600; }
+header nav a:hover { color: #1b3a9e; text-decoration: underline; text-underline-offset: 6px; }
+header .boton { padding: 11px 20px; font-size: 16px; }
+
+/* PORTADA */
+.portada { position: relative; background: #1b3a9e; color: white; overflow: hidden; }
+.portada .foto {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 62%;
+  background: linear-gradient(90deg, #1b3a9e, #1b3a9e00 48%), url(imagenes/puerto.jpg) center / cover;
+}
+.portada .texto { position: relative; padding: 74px max(48px, calc(50vw - 560px)); }
+.portada h1 { font-size: 48px; max-width: 500px; }
+.portada p { font-size: 19px; margin: 18px 0 28px; max-width: 480px; }
+.portada .telefono { margin-left: 22px; font-size: 19px; }
+
+/* TARJETAS */
+main { padding: 44px max(48px, calc(50vw - 560px)) 40px; }
+main h2 { font-size: 32px; margin-bottom: 22px; }
+.tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tarjeta img { display: block; width: 100%; height: 215px; object-fit: cover; border-radius: 14px; margin-bottom: 14px; }
+.tarjeta h3 { font-size: 23px; }
+.tarjeta p { margin-top: 4px; }
+.tarjeta span {
+  display: inline-block; margin-top: 9px;
+  color: #1b3a9e; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+
+/* EMPRESAS */
+.empresas {
+  display: flex; justify-content: space-between; align-items: center; gap: 30px;
+  background: #11246f; color: white;
+  padding: 32px max(48px, calc(50vw - 560px));
+}
+.empresas h2 { font-size: 27px; margin-bottom: 6px; }
+
+/* PIE DE PÁGINA */
+footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding: 24px max(48px, calc(50vw - 560px));
+  font-weight: 600;
+}
+footer a { color: #1b3a9e; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+/* PANTALLA MEDIANA */
+@media (max-width: 960px) {
+  header nav { display: none; }
+  header .telefono { margin-left: auto; }
+  .portada .foto { width: 45%; }
+  .portada .texto { padding-right: 45%; }
+  .portada .telefono { display: block; margin: 16px 0 0; }
+}
+
+/* CELULAR */
+@media (max-width: 700px) {
+  header { padding: 12px 18px; justify-content: space-between; }
+  header img { height: 44px; }
+  header .telefono { display: none; }
+  .boton { display: block; text-align: center; }
+
+  .portada .foto { position: static; width: 100%; height: 215px; background: url(imagenes/puerto.jpg) center / cover; }
+  .portada .texto { padding: 26px 18px 28px; }
+  .portada h1 { font-size: 33px; }
+  .portada p { font-size: 17px; margin: 12px 0 20px; }
+  .portada .telefono { display: block; margin: 16px 0 0; text-align: center; }
+
+  main { padding: 30px 18px 26px; }
+  main h2 { font-size: 27px; margin-bottom: 16px; }
+  .tarjetas { grid-template-columns: 1fr; gap: 16px; }
+  .tarjeta { display: grid; grid-template-columns: 130px 1fr; column-gap: 14px; }
+  .tarjeta img { height: 112px; margin: 0; grid-row: 1 / 4; }
+  .tarjeta h3 { font-size: 19px; }
+  .tarjeta p, .tarjeta span { font-size: 15px; }
+
+  .empresas { display: block; padding: 26px 18px; }
+  .empresas .boton { margin-top: 16px; }
+
+  footer { padding: 22px 18px; }
+}
