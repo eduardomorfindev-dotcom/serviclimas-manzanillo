@@ -1,23 +1,28 @@
 // VENTA DE EQUIPOS
-// Para agregar una capacidad: copia un renglón y cambia el número.
-//   voltaje: se puede quitar si no lo quieres mostrar
 
 const WHATSAPP = "523141193521";
 const MARCAS = ["Mabe", "Daikin", "Mirage"];
 const TIPOS = ["Inverter", "Convencional"];
+const CAPACIDADES = [1, 1.5, 2, 3, 5, 10]; // todas las que manejas, en toneladas
 
-const EQUIPOS = {
-  chicos: [
-    { toneladas: "1", voltaje: "110 V" },
-    { toneladas: "1.5" },
-    { toneladas: "2" },
-  ],
-  grandes: [
-    { toneladas: "3" },
-    { toneladas: "5" },
-    { toneladas: "10" },
-  ],
-};
+// MINISPLIT: un cuadro por capacidad (el voltaje se puede quitar)
+const MINISPLIT = [
+  { toneladas: 1, voltaje: "110 V" },
+  { toneladas: 1.5 },
+  { toneladas: 2 },
+];
+
+// OTROS EQUIPOS: para agregar uno, copia un renglón y cambia el nombre y la explicación
+const OTROS = [
+  { nombre: "Equipo paquete", explicacion: "Todo en una sola unidad. Va en la azotea y enfría por ductos." },
+  { nombre: "Equipo dividido", explicacion: "Una unidad adentro y otra afuera. Enfría por ductos." },
+  { nombre: "Manejadora de aire", explicacion: "La unidad de adentro, que mueve el aire por los ductos." },
+  { nombre: "Condensadora", explicacion: "La unidad de afuera. La puedes pedir sola." },
+  { nombre: "Cassette", explicacion: "Va empotrado en el plafón y reparte el aire desde el techo." },
+  { nombre: "Piso techo", explicacion: "Se instala en el techo o en la parte baja de la pared." },
+];
+
+const enToneladas = t => t + (t === 1 ? " tonelada" : " toneladas");
 
 // Crea un elemento con su clase y su texto
 function crear(tipo, clase, texto) {
@@ -42,32 +47,52 @@ function mandar(lineas) {
   window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje);
 }
 
-// Dibuja una capacidad
-function dibujarEquipo(equipo) {
-  const unidad = equipo.toneladas === "1" ? "tonelada" : "toneladas";
-  const caja = crear("article", "equipo");
-  const nombre = crear("h3");
-  nombre.append(crear("strong", "", equipo.toneladas), " " + unidad);
-  const [etiquetaTipo, tipo] = crearLista("Tipo", "No sé cuál", TIPOS);
-  const [etiquetaMarca, marca] = crearLista("Marca", "Cualquiera", MARCAS);
+// Crea el botón "Me interesa"
+function crearBoton(descripcion, alPresionar) {
   const boton = crear("button", "pedir", "Me interesa");
   boton.type = "button";
-  boton.setAttribute("aria-label", "Me interesa el de " + equipo.toneladas + " " + unidad);
-  boton.addEventListener("click", () => mandar([
-    "Hola, me interesa un aire acondicionado.",
-    "Capacidad: " + equipo.toneladas + " " + unidad,
+  boton.setAttribute("aria-label", "Me interesa: " + descripcion);
+  boton.addEventListener("click", alPresionar);
+  return boton;
+}
+const marcaElegida = lista => "Marca: " + (lista.selectedIndex ? lista.value : "cualquiera");
+
+// Dibuja un minisplit
+function dibujarMinisplit(equipo) {
+  const caja = crear("article", "equipo");
+  const nombre = crear("h3");
+  nombre.append(crear("strong", "", String(equipo.toneladas)), enToneladas(equipo.toneladas).replace(equipo.toneladas, ""));
+  const [etiquetaTipo, tipo] = crearLista("Tipo", "No sé cuál", TIPOS);
+  const [etiquetaMarca, marca] = crearLista("Marca", "Cualquiera", MARCAS);
+  const boton = crearBoton("minisplit de " + enToneladas(equipo.toneladas), () => mandar([
+    "Hola, me interesa un minisplit.",
+    "Capacidad: " + enToneladas(equipo.toneladas),
     ...(equipo.voltaje ? ["Voltaje: " + equipo.voltaje] : []),
     "Tipo: " + (tipo.selectedIndex ? tipo.value : "no sé cuál me conviene"),
-    "Marca: " + marca.value.replace("Cualquiera", "cualquiera"),
+    marcaElegida(marca),
     "¿Lo tienen y cuánto cuesta?",
   ]));
   caja.append(nombre, crear("p", "voltaje", equipo.voltaje || ""), etiquetaTipo, etiquetaMarca, boton);
   return caja;
 }
 
-for (const grupo in EQUIPOS) {
-  document.getElementById(grupo).append(...EQUIPOS[grupo].map(dibujarEquipo));
+// Dibuja otro equipo: paquete, dividido, manejadora...
+function dibujarOtro(equipo) {
+  const caja = crear("article", "equipo otro-equipo");
+  const [etiquetaCapacidad, capacidad] = crearLista("Capacidad", "No sé cuál", CAPACIDADES.map(enToneladas));
+  const [etiquetaMarca, marca] = crearLista("Marca", "Cualquiera", MARCAS);
+  const boton = crearBoton(equipo.nombre, () => mandar([
+    "Hola, me interesa este equipo: " + equipo.nombre,
+    "Capacidad: " + (capacidad.selectedIndex ? capacidad.value : "no sé cuál necesito"),
+    marcaElegida(marca),
+    "¿Lo tienen y cuánto cuesta?",
+  ]));
+  caja.append(crear("h3", "", equipo.nombre), crear("p", "explicacion", equipo.explicacion), etiquetaCapacidad, etiquetaMarca, boton);
+  return caja;
 }
+
+document.getElementById("chicos").append(...MINISPLIT.map(dibujarMinisplit));
+document.getElementById("otros").append(...OTROS.map(dibujarOtro));
 
 // CALCULADORA DE TONELADAS (para espacios totalmente cerrados)
 // Tabla de Profeco para la zona 1, donde está Colima: [hasta tantos m2, BTU]
@@ -101,8 +126,6 @@ function leerCantidad(campo) {
   return /^\d{0,3}$/.test(texto) && Number(texto) <= 500 ? Number(texto) : null;
 }
 
-const enToneladas = t => t + (t === 1 ? " tonelada" : " toneladas");
-
 // Suma todo el calor del lugar y escoge la capacidad que alcanza
 function calcular({ largo, ancho, personas = 2, computadoras = 0, sol = false, lamina = false, cocina = false }) {
   const m2 = Math.round(largo * ancho * 10) / 10;
@@ -115,7 +138,7 @@ function calcular({ largo, ancho, personas = 2, computadoras = 0, sol = false, l
   if (computadoras) partes.push(["Por las computadoras", computadoras * BTU_POR_COMPUTADORA]);
   if (cocina) partes.push(["Por ser cocina", BTU_COCINA]);
   const btu = Math.round(partes.reduce((suma, [, n]) => suma + n, 0));
-  const toneladas = [...EQUIPOS.chicos, ...EQUIPOS.grandes].map(e => Number(e.toneladas)).find(t => t * BTU_POR_TONELADA >= btu);
+  const toneladas = CAPACIDADES.find(t => t * BTU_POR_TONELADA >= btu);
   return { m2, partes, btu, toneladas, lamina, grande: m2 > 30 };
 }
 

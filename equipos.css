@@ -19,6 +19,11 @@
 .equipo select:focus-visible { outline: 3px solid #1b3a9e; outline-offset: 2px; }
 .equipo .pedir { width: 100%; padding: 12px; margin-top: 4px; }
 
+/* PAQUETE, DIVIDIDO, MANEJADORA... */
+.otro-equipo { display: flex; flex-direction: column; }
+.otro-equipo h3 { white-space: normal; font-size: 20px; color: #1b3a9e; }
+.explicacion { flex: 1; font-size: 15px; margin: 8px 0 14px; }
+
 /* CALCULADORA */
 .preguntar .otro { margin-top: 18px; }
 .preguntar .otro a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
@@ -47,4 +52,6 @@
   .voltaje { text-align: right; min-height: 0; margin: 0; align-self: center; }
   .equipo label { margin: 12px 0; }
   .equipo .pedir { grid-column: 1 / -1; }
+  .otro-equipo h3, .explicacion { grid-column: 1 / -1; }
+  .explicacion { margin-bottom: 0; }
 }
