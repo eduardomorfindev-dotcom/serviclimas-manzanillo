@@ -37,7 +37,7 @@ header .boton { padding: 11px 20px; font-size: 16px; }
 .portada { position: relative; background: #1b3a9e; color: white; overflow: hidden; }
 .portada .foto {
   position: absolute; right: 0; top: 0; bottom: 0; width: 62%;
-  background: url(imagenes/puerto.jpg) center / cover;
+  background: url(imagenes/puerto.webp) center / cover;
   -webkit-mask-image: linear-gradient(90deg, transparent 1%, black 48%);
   mask-image: linear-gradient(90deg, transparent 1%, black 48%);
 }
@@ -357,3 +357,9 @@ main.libre { padding: 0; }
 .garantia a { color: #1b3a9e; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .encabezado p:last-child { margin-bottom: 0; }
 .resenas .aviso a { color: #1b3a9e; text-decoration: underline; }
+
+/* FOTO DEL PUERTO MÁS LIGERA EN CELULAR */
+@media (max-width: 700px) { .portada .foto { background-image: url(imagenes/puerto-celular.webp); } }
+
+/* EL BOTÓN FLOTANTE SE ESCONDE JUNTO AL BOTÓN DE ENVIAR (en celular) */
+@media (max-width: 700px) { .flotante.escondido { visibility: hidden; opacity: 0; pointer-events: none; } }

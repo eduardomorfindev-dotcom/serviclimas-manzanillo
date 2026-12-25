@@ -2,8 +2,6 @@
 // 1. El cliente pone estrellas y comentario. Se guarda en tu hoja de Google y te llega por WhatsApp.
 // 2. Tú la apruebas en tu página privada.
 // 3. Esta página pide las aprobadas y las muestra. Las demás nunca llegan aquí.
-const URL_RESENAS = "https://script.google.com/macros/s/AKfycbwkb1MpAia48oc_KKQ0u26g9zreBeKaxSSyh8jxtG-ZXNFgbVHwp5fMrpBlvRqcz-uZ/exec";
-
 // Dibuja las reseñas aprobadas (si no hay, no se ve nada)
 const listaResenas = document.getElementById("lista-resenas");
 function dibujarResena(r) {
@@ -20,7 +18,7 @@ function dibujarResena(r) {
   caja.append(estrellas, comentario, quien);
   listaResenas.append(caja);
 }
-fetch(URL_RESENAS + "?lista=1", { credentials: "omit" })
+fetch(URL_GUARDAR + "?lista=1", { credentials: "omit" })
   .then(respuesta => respuesta.json())
   .then(resenas => {
     resenas.forEach(dibujarResena);
@@ -55,11 +53,9 @@ formResena.addEventListener("submit", e => {
   }
   const permiso = document.getElementById("resena-permiso").checked;
 
-  // La guarda en tu hoja como "Pendiente". keepalive: termina de mandarse aunque se abra WhatsApp
-  fetch(URL_RESENAS, {
-    method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
-    body: JSON.stringify({ nombre: n, comentario: c, estrellas: Number(elegida.value), permiso })
-  }).catch(() => {});
+  // La guarda en tu hoja como "Pendiente" (guardar está en formulario.js)
+  contar("Envió reseña");
+  guardar({ nombre: n, comentario: c, estrellas: Number(elegida.value), permiso });
 
   const mensaje = [
     "*PÁGINA WEB - RESEÑA*",

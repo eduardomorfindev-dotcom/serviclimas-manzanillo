@@ -1,8 +1,21 @@
 // FORMULARIO (lo usan las 3 páginas)
 // Todos los botones de WhatsApp abren primero esta ventana. El cliente pone su nombre
-// y domicilio (obligatorios) y, si están bien, se abre WhatsApp con el mensaje escrito.
+// celular y domicilio (obligatorios). Si están bien, el pedido se guarda en tu hoja de Google
+// y se abre WhatsApp con el mensaje escrito.
 
 const WHATSAPP = "523141193521";
+const URL_GUARDAR = "https://script.google.com/macros/s/AKfycbwkb1MpAia48oc_KKQ0u26g9zreBeKaxSSyh8jxtG-ZXNFgbVHwp5fMrpBlvRqcz-uZ/exec";
+
+// Guarda un pedido o una reseña en tu hoja de Google. Si es igual al anterior, no lo repite.
+// keepalive: termina de mandarse aunque se abra WhatsApp.
+let ultimoGuardado = "";
+function guardar(datos) {
+  const texto = JSON.stringify(datos);
+  if (texto === ultimoGuardado) return;
+  ultimoGuardado = texto;
+  fetch(URL_GUARDAR, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, body: texto })
+    .catch(() => { ultimoGuardado = ""; });
+}
 
 document.body.insertAdjacentHTML("beforeend", `
   <div class="ventana" id="ventana" role="dialog" aria-modal="true" aria-labelledby="titulo-formulario" hidden>
@@ -15,6 +28,10 @@ document.body.insertAdjacentHTML("beforeend", `
       <label for="nombre">Tu nombre</label>
       <input id="nombre" type="text" autocomplete="name" aria-describedby="error-nombre">
       <p class="error" id="error-nombre" aria-live="polite"></p>
+
+      <label for="celular">Tu celular (10 números)</label>
+      <input id="celular" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="error-celular">
+      <p class="error" id="error-celular" aria-live="polite"></p>
 
       <label for="domicilio">Domicilio (calle, número y colonia)</label>
       <input id="domicilio" type="text" autocomplete="street-address" placeholder="Ej. Av. Audiencia 123, Valle de las Garzas" aria-describedby="error-domicilio">
@@ -49,7 +66,7 @@ document.body.insertAdjacentHTML("beforeend", `
       </label>
 
       <!-- AVISO DE PRIVACIDAD CORTO -->
-      <p class="privacidad"><strong>Aviso de privacidad:</strong> ServiClimas Manzanillo usa tu nombre, domicilio y ubicación solo para atender tu pedido o servicio y contactarte. Puedes limitar su uso por WhatsApp al 314 119 3521. <a href="aviso.html" target="_blank">Ver aviso completo</a></p>
+      <p class="privacidad"><strong>Aviso de privacidad:</strong> ServiClimas Manzanillo usa tu nombre, celular, domicilio y ubicación solo para atender tu pedido o servicio y contactarte. Tu pedido se guarda al presionar Enviar. Puedes limitar su uso por WhatsApp al 314 119 3521. <a href="aviso.html" target="_blank">Ver aviso completo</a></p>
 
       <button type="submit" class="enviar">Enviar por WhatsApp</button>
       <p class="aviso">Se abrirá WhatsApp con tu mensaje listo. Solo presiona enviar ➤</p>
@@ -60,6 +77,7 @@ document.body.insertAdjacentHTML("beforeend", `
 const ventana = document.getElementById("ventana");
 const formulario = document.getElementById("form-servicio");
 const nombre = document.getElementById("nombre");
+const celular = document.getElementById("celular");
 const domicilio = document.getElementById("domicilio");
 const urgente = document.getElementById("urgente");
 
@@ -86,6 +104,7 @@ function abrirFormulario(tipo, lineas, resumen) {
     mostrarError(dia, "");
   }
   pedidoActual = { tipo, lineas };
+  contar("Abrió: " + tipo[0] + tipo.slice(1).toLowerCase()); // está en visitas.js
   botonQueAbrio = document.activeElement;
   document.getElementById("titulo-formulario").textContent = TITULOS[tipo];
   document.getElementById("pedido").textContent = resumen || "";
@@ -131,8 +150,8 @@ function mostrarError(campo, texto) {
   document.getElementById("error-" + campo.id).textContent = texto;
   campo.classList.toggle("con-error", texto !== "");
 }
-// Recuerda nombre y domicilio al cambiar de página. Se borran al cerrar la pestaña.
-[nombre, domicilio].forEach(campo => {
+// Recuerda nombre, celular y domicilio al cambiar de página. Se borran al cerrar la pestaña.
+[nombre, celular, domicilio].forEach(campo => {
   try { campo.value = sessionStorage.getItem(campo.id) || ""; } catch (e) {}
   campo.addEventListener("input", () => {
     mostrarError(campo, "");
@@ -182,11 +201,17 @@ formulario.addEventListener("submit", e => {
   e.preventDefault();
   const n = nombre.value.trim();
   const d = domicilio.value.trim();
+  // Celular: solo los números, y sin el 52 o 521 de México
+  const tel = celular.value.replace(/\D/g, "").replace(/^(521|52)(?=\d{10}$)/, "");
   let falta = false;
 
   // Nombre: al menos 2 letras (no solo números o puntos)
   if ((n.match(/\p{L}/gu) || []).length < 2) {
     mostrarError(nombre, "Escribe tu nombre para continuar.");
+    falta = true;
+  }
+  if (tel.length !== 10) {
+    mostrarError(celular, "Escribe tu celular de 10 números.");
     falta = true;
   }
   // Domicilio: al menos 2 palabras. El número no es obligatorio, porque hay "s/n", hoteles y referencias
@@ -220,17 +245,25 @@ formulario.addEventListener("submit", e => {
     "*PÁGINA WEB - " + (urgente.checked ? "URGENTE - " : "") + tipo + "*",
     ...pedidoActual.lineas,
     "Nombre: " + n,
+    "Celular: " + tel,
     "Domicilio: " + d
   ];
   if (ubicacion) lineas.push("Ubicación: " + ubicacion);
   else if (tipo === "SERVICIO") lineas.push("Te mando mi ubicación en un momento.");
   // Si escogió día u hora, se agrega al mensaje
+  let cita = "";
   if (dia.value || horario.value) {
     const fecha = dia.value
       ? new Date(dia.value + "T12:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" })
       : "";
-    lineas.push((tipo === "SERVICIO" ? "Me gustaría la visita: " : "Día y hora que prefiero: ") + [fecha, (horario.value || "A cualquier hora").toLowerCase()].filter(Boolean).join(", "));
+    cita = [fecha, (horario.value || "A cualquier hora").toLowerCase()].filter(Boolean).join(", ");
+    lineas.push((tipo === "SERVICIO" ? "Me gustaría la visita: " : "Día y hora que prefiero: ") + cita);
   }
+  contar("Envió pedido");
+  guardar({
+    tipo: "pedido", clase: tipo, urgente: urgente.checked, nombre: n, celular: tel, domicilio: d,
+    ubicacion, detalle: pedidoActual.lineas.join("\n"), cita
+  });
   const mensaje = lineas.join("\n");
 
   // Abre WhatsApp en la misma pestaña (funciona también dentro de Facebook e Instagram)
