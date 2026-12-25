@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="imagenes/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="imagenes/icono.png">
-  <link rel="stylesheet" href="estilos.css?v=5">
+  <link rel="stylesheet" href="estilos.css?v=6">
 </head>
 <body>
 
@@ -89,6 +89,36 @@
     </div>
   </main>
 
+  <!-- RESEÑAS (las publicadas se escriben en resenas.js) -->
+  <section class="resenas" id="resenas">
+    <div>
+      <h2>Califica nuestro servicio</h2>
+      <p>¿Ya trabajamos contigo? Cuéntanos cómo te fue.</p>
+      <ul id="lista-resenas" hidden></ul>
+    </div>
+    <form id="form-resena" novalidate>
+      <fieldset>
+        <legend>¿Cuántas estrellas nos das?</legend>
+        <div class="estrellas">
+          <label><input type="radio" name="estrellas" value="1" aria-label="1 estrella"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="estrellas" value="2" aria-label="2 estrellas"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="estrellas" value="3" aria-label="3 estrellas"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="estrellas" value="4" aria-label="4 estrellas"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="estrellas" value="5" aria-label="5 estrellas"><span aria-hidden="true">★</span></label>
+          <output id="palabra-estrellas"></output>
+        </div>
+      </fieldset>
+      <label for="resena-nombre">Tu nombre</label>
+      <input id="resena-nombre" type="text" autocomplete="name" maxlength="60">
+      <label for="resena-comentario">Tu comentario</label>
+      <textarea id="resena-comentario" rows="3" maxlength="400"></textarea>
+      <label class="permiso" for="resena-permiso"><input id="resena-permiso" type="checkbox"> Pueden publicar mi nombre y comentario en esta página</label>
+      <p class="error" id="error-resena" aria-live="polite"></p>
+      <button type="submit" class="enviar">Enviar reseña por WhatsApp</button>
+      <p class="aviso">La revisamos antes de publicarla. <a href="aviso.html" target="_blank">Aviso de privacidad</a></p>
+    </form>
+  </section>
+
   <!-- HORARIO -->
   <section class="horario">
     <h2>Horario</h2>
@@ -131,8 +161,9 @@
     <span>Pedir servicio por WhatsApp</span>
   </button>
 
-  <script src="formulario.js?v=5"></script>
-  <script src="app.js?v=5"></script>
-  <script src="flotante.js?v=5"></script>
+  <script src="formulario.js?v=6"></script>
+  <script src="resenas.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+  <script src="flotante.js?v=6"></script>
 </body>
 </html>
