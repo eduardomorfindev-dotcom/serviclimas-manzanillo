@@ -53,7 +53,9 @@ formulario.addEventListener("submit", e => {
   }
 
   const mensaje = [
-    urgente.checked ? "*URGENTE* Hola, necesito un servicio." : "Hola, necesito un servicio.",
+    // Etiqueta para saber que el mensaje viene de la página
+    urgente.checked ? "*PÁGINA WEB - URGENTE*" : "*PÁGINA WEB - SERVICIO*",
+    "Hola, necesito un servicio.",
     "Nombre: " + n,
     "Domicilio: " + d,
     "Te mando mi ubicación en un momento."
