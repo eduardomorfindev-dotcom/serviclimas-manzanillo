@@ -68,12 +68,13 @@ const TITULOS = {
   "EQUIPO": "Pedir equipo",
   "REFACCIÓN": "Pedir refacción",
   "EMPRESA": "Pedir cotización",
+  "GARANTÍA": "Garantía",
 };
 let pedidoActual = null;
 let botonQueAbrio = null;
 
 // Abre el formulario.
-//   tipo:    SERVICIO, EQUIPO, REFACCIÓN o EMPRESA
+//   tipo:    SERVICIO, EQUIPO, REFACCIÓN, EMPRESA o GARANTÍA
 //   lineas:  lo que dirá el mensaje de WhatsApp
 //   resumen: lo que escogió el cliente, para que lo vea en el formulario (se puede quitar)
 function abrirFormulario(tipo, lineas, resumen) {

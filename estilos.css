@@ -261,13 +261,13 @@ button:focus-visible { outline: 3px solid #1b3a9e; outline-offset: 3px; }
 .preguntar .otro button:focus-visible, .empresas button:focus-visible { outline-color: #ffb61e; }
 
 /* EXPERIENCIA Y GARANTÍA */
-.confianza { padding: 0 max(48px, calc(50vw - 560px)) 44px; }
+.confianza { padding: 44px max(48px, calc(50vw - 560px)); }
 .confianza h2 { font-size: 32px; margin-bottom: 18px; }
-.confianza ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.confianza ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .confianza li { border-top: 4px solid #1b3a9e; padding-top: 14px; }
 .confianza strong { display: block; font-size: 36px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: #1b3a9e; margin-bottom: 4px; }
 @media (max-width: 700px) {
-  .confianza { padding: 0 18px 30px; }
+  .confianza { padding: 30px 18px; }
   .confianza h2 { font-size: 27px; }
   .confianza ul { grid-template-columns: 1fr; gap: 16px; }
   .confianza strong { font-size: 30px; }
@@ -340,3 +340,20 @@ footer .credito { order: 2; }
   .resenas form { padding: 20px; }
   .estrellas { flex-wrap: wrap; }
 }
+
+/* CINCO TARJETAS EN LA PORTADA */
+@media (min-width: 1001px) {
+  .tarjetas { grid-template-columns: repeat(5, 1fr); }
+  .tarjeta img { height: 160px; }
+  .tarjeta h3 { font-size: 21px; }
+  .tarjeta p { font-size: 16px; }
+}
+
+/* PÁGINAS DE EXPERIENCIA Y GARANTÍA */
+main.libre { padding: 0; }
+.libre .trabajos { padding-top: 40px; }
+.libre .resenas { margin-bottom: 0; }
+.libre .confianza strong { font-size: 44px; }
+.garantia a { color: #1b3a9e; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.encabezado p:last-child { margin-bottom: 0; }
+.resenas .aviso a { color: #1b3a9e; text-decoration: underline; }
