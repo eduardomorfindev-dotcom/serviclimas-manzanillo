@@ -79,6 +79,7 @@ footer a { color: #1b3a9e; font-weight: 700; text-decoration: underline; text-un
   header nav { display: none; }
   header .telefono { margin-left: auto; }
   .portada .foto { width: 45%; }
+  #equipos img { object-fit: contain; }
   .portada .texto { padding-right: 45%; }
   .portada .telefono { display: block; margin: 16px 0 0; }
 }
