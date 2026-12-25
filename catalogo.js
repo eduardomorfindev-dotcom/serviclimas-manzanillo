@@ -3,8 +3,6 @@
 //   medidas: las opciones que puede escoger el cliente (se puede quitar)
 //   foto:    el nombre del archivo que está en imagenes/piezas (se puede quitar)
 
-const WHATSAPP = "523141193521";
-
 const CATALOGO = [
   { grupo: "Arranque del compresor", piezas: [
     { nombre: "Relay PTC", medidas: ["1 terminal", "2 terminales", "3 terminales", "4 terminales"] },
@@ -70,10 +68,9 @@ function crear(tipo, clase, texto) {
   return e;
 }
 
-// Abre WhatsApp con el mensaje ya escrito
-function mandar(lineas) {
-  const mensaje = ["*PÁGINA WEB - REFACCIÓN*", ...lineas].join("\n");
-  window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje);
+// Abre el formulario (formulario.js). El cliente ve lo que escogió y pone sus datos.
+function mandar(resumen, lineas) {
+  abrirFormulario("REFACCIÓN", lineas, resumen);
 }
 
 // Quita acentos y mayúsculas, para que "termico" encuentre "Térmico"
@@ -101,7 +98,7 @@ function dibujarPieza(p) {
   }
   const boton = crear("button", "pedir", "Pedir esta pieza");
   boton.type = "button";
-  boton.addEventListener("click", () => mandar([
+  boton.addEventListener("click", () => mandar(p.nombre + (medida && medida.selectedIndex ? ", " + medida.value : ""), [
     "Hola, busco esta refacción: " + p.nombre,
     ...(medida ? ["Medida: " + (medida.selectedIndex ? medida.value : "no sé cuál es")] : []),
     "¿La tienen y cuánto cuesta?",
@@ -159,7 +156,7 @@ document.getElementById("form-pregunta").addEventListener("submit", e => {
     return;
   }
   const a = aparato.value.trim();
-  mandar([
+  mandar(p + (a ? ", para " + a : ""), [
     "Hola, no encontré esta pieza en el catálogo: " + p,
     ...(a ? ["Refrigerador: " + a] : []),
     "¿La tienen y cuánto cuesta?",

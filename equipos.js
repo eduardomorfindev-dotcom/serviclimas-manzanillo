@@ -1,6 +1,5 @@
 // VENTA DE EQUIPOS
 
-const WHATSAPP = "523141193521";
 const MARCAS = ["Mabe", "Daikin", "Mirage"];
 const TIPOS = ["Inverter", "Convencional"];
 const CAPACIDADES = [1, 1.5, 2, 3, 5, 10]; // todas las que manejas, en toneladas
@@ -41,10 +40,9 @@ function crearLista(titulo, primera, opciones) {
   return [etiqueta, lista];
 }
 
-// Abre WhatsApp con el mensaje ya escrito
-function mandar(lineas) {
-  const mensaje = ["*PÁGINA WEB - EQUIPO*", ...lineas].join("\n");
-  window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje);
+// Abre el formulario (formulario.js). El cliente ve lo que escogió y pone sus datos.
+function mandar(resumen, lineas) {
+  abrirFormulario("EQUIPO", lineas, resumen);
 }
 
 // Crea el botón "Me interesa"
@@ -64,7 +62,8 @@ function dibujarMinisplit(equipo) {
   nombre.append(crear("strong", "", String(equipo.toneladas)), enToneladas(equipo.toneladas).replace(equipo.toneladas, ""));
   const [etiquetaTipo, tipo] = crearLista("Tipo", "No sé cuál", TIPOS);
   const [etiquetaMarca, marca] = crearLista("Marca", "Cualquiera", MARCAS);
-  const boton = crearBoton("minisplit de " + enToneladas(equipo.toneladas), () => mandar([
+  const boton = crearBoton("minisplit de " + enToneladas(equipo.toneladas), () => mandar(
+    ["Minisplit de " + enToneladas(equipo.toneladas), equipo.voltaje, tipo.selectedIndex && tipo.value, marca.selectedIndex && marca.value].filter(Boolean).join(", "), [
     "Hola, me interesa un minisplit.",
     "Capacidad: " + enToneladas(equipo.toneladas),
     ...(equipo.voltaje ? ["Voltaje: " + equipo.voltaje] : []),
@@ -81,7 +80,8 @@ function dibujarOtro(equipo) {
   const caja = crear("article", "equipo otro-equipo");
   const [etiquetaCapacidad, capacidad] = crearLista("Capacidad", "No sé cuál", CAPACIDADES.map(enToneladas));
   const [etiquetaMarca, marca] = crearLista("Marca", "Cualquiera", MARCAS);
-  const boton = crearBoton(equipo.nombre, () => mandar([
+  const boton = crearBoton(equipo.nombre, () => mandar(
+    [equipo.nombre, capacidad.selectedIndex && capacidad.value, marca.selectedIndex && marca.value].filter(Boolean).join(", "), [
     "Hola, me interesa este equipo: " + equipo.nombre,
     "Capacidad: " + (capacidad.selectedIndex ? capacidad.value : "no sé cuál necesito"),
     marcaElegida(marca),
@@ -189,7 +189,7 @@ function mostrar(datos) {
   if (calculo) mostrar(leerFormulario());
 }));
 
-// Primera vez: calcula. Segunda vez: manda el resultado por WhatsApp.
+// Primera vez: calcula. Segunda vez: abre el formulario con el resultado.
 $("form-calculadora").addEventListener("submit", e => {
   e.preventDefault();
   if (!calculo) {
@@ -197,7 +197,7 @@ $("form-calculadora").addEventListener("submit", e => {
     if (datos) mostrar(datos);
     return;
   }
-  mandar([
+  mandar("Aire de " + (calculo.toneladas ? enToneladas(calculo.toneladas) : "más de 10 toneladas"), [
     "Hola, usé la calculadora de la página.",
     "Lugar: " + $("lugar").value,
     "Medidas: " + calculo.largo + " x " + calculo.ancho + " metros (" + calculo.m2 + " m²)",
