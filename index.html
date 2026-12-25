@@ -20,7 +20,7 @@
     <div class="texto">
       <h1>Todo para tu aire acondicionado y refrigeración en un solo lugar</h1>
       <p>Atendemos casas, negocios y empresas en Manzanillo.</p>
-      <a class="boton" href="https://wa.me/523141193521?text=Hola,%20necesito%20un%20servicio">Pedir servicio por WhatsApp</a>
+      <a class="boton abrir-servicio" href="https://wa.me/523141193521?text=Hola,%20necesito%20un%20servicio">Pedir servicio</a>
     </div>
   </section>
 
@@ -29,7 +29,7 @@
     <h2>¿Qué necesitas?</h2>
     <div class="tarjetas">
 
-      <a class="tarjeta" id="servicios" href="https://wa.me/523141193521?text=Hola,%20necesito%20servicio%20técnico">
+      <a class="tarjeta abrir-servicio" id="servicios" href="https://wa.me/523141193521?text=Hola,%20necesito%20servicio%20técnico">
         <img src="imagenes/servicio.jpg" alt="Hotel, industria, puerto y equipos de aire en azotea">
         <h3>Servicio técnico</h3>
         <p>Reparación, instalación y mantenimiento.</p>
@@ -69,17 +69,17 @@
     <a href="https://www.facebook.com/share/1FSMrqZEUP/" target="_blank" rel="noopener">Síguenos en Facebook</a>
   </footer>
 
-  <!-- BOTÓN FLOTANTE: SERVICIO DE EMERGENCIA -->
-  <button type="button" class="emergencia" id="abrir-emergencia">
+  <!-- BOTÓN FLOTANTE: PEDIR SERVICIO -->
+  <button type="button" class="flotante abrir-servicio" aria-label="Pedir servicio por WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5l-.6-.3z"/></svg>
-    Servicio de emergencia
+    <span>Pedir servicio por WhatsApp</span>
   </button>
 
   <!-- VENTANA CON EL FORMULARIO (se abre al presionar el botón) -->
   <div class="ventana" id="ventana" hidden>
-    <form class="caja" id="form-emergencia" novalidate>
+    <form class="caja" id="form-servicio" novalidate>
       <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">✕</button>
-      <h2>Servicio de emergencia</h2>
+      <h2>Pedir servicio</h2>
       <p class="sub">Escribe tus datos y te atendemos por WhatsApp.</p>
 
       <label for="nombre">Tu nombre</label>
@@ -89,6 +89,11 @@
       <label for="domicilio">Domicilio (calle, número y colonia)</label>
       <input id="domicilio" type="text" autocomplete="street-address" placeholder="Ej. Av. Audiencia 123, Valle de las Garzas" aria-describedby="error-domicilio">
       <p class="error" id="error-domicilio" aria-live="polite"></p>
+
+      <label class="urgente" for="urgente">
+        <input id="urgente" type="checkbox">
+        Es urgente
+      </label>
 
       <button type="submit" class="enviar">Enviar por WhatsApp</button>
       <p class="aviso">Se abrirá WhatsApp con tu mensaje listo. Solo presiona enviar ➤</p>

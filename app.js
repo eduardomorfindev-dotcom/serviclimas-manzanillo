@@ -1,18 +1,22 @@
-// BOTÓN DE EMERGENCIA
+// PEDIR SERVICIO
 // Abre una ventana donde el cliente pone su nombre y domicilio (obligatorios).
 // Si están bien, lo manda a WhatsApp con el mensaje ya escrito.
 
 const WHATSAPP = "523141193521";
 
 const ventana = document.getElementById("ventana");
-const formulario = document.getElementById("form-emergencia");
+const formulario = document.getElementById("form-servicio");
 const nombre = document.getElementById("nombre");
 const domicilio = document.getElementById("domicilio");
+const urgente = document.getElementById("urgente");
 
-// Abrir y cerrar la ventana
-document.getElementById("abrir-emergencia").addEventListener("click", () => {
-  ventana.hidden = false;
-  nombre.focus();
+// Abrir y cerrar la ventana (la abren todos los botones con la clase "abrir-servicio")
+document.querySelectorAll(".abrir-servicio").forEach(boton => {
+  boton.addEventListener("click", e => {
+    e.preventDefault();
+    ventana.hidden = false;
+    nombre.focus();
+  });
 });
 document.getElementById("cerrar").addEventListener("click", () => { ventana.hidden = true; });
 ventana.addEventListener("click", e => { if (e.target === ventana) ventana.hidden = true; });
@@ -49,7 +53,7 @@ formulario.addEventListener("submit", e => {
   }
 
   const mensaje = [
-    "Hola, necesito un servicio de emergencia.",
+    urgente.checked ? "*URGENTE* Hola, necesito un servicio." : "Hola, necesito un servicio.",
     "Nombre: " + n,
     "Domicilio: " + d,
     "Te mando mi ubicación en un momento."
@@ -58,3 +62,13 @@ formulario.addEventListener("submit", e => {
   // Abre WhatsApp en la misma pestaña (funciona también dentro de Facebook e Instagram)
   window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje);
 });
+
+// BOTÓN FLOTANTE: se hace chico al bajar y crece al subir (en celular)
+const flotante = document.querySelector(".flotante");
+let ultimaPosicion = 0;
+window.addEventListener("scroll", () => {
+  const posicion = Math.max(0, window.scrollY);
+  if (Math.abs(posicion - ultimaPosicion) < 8) return;
+  flotante.classList.toggle("chico", posicion > ultimaPosicion && posicion > 80);
+  ultimaPosicion = posicion;
+}, { passive: true });

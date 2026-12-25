@@ -114,8 +114,8 @@ footer a { color: #1b3a9e; font-weight: 700; text-decoration: underline; text-un
   footer { padding: 22px 18px; }
 }
 
-/* BOTÓN FLOTANTE: SERVICIO DE EMERGENCIA */
-.emergencia {
+/* BOTÓN FLOTANTE: PEDIR SERVICIO */
+.flotante {
   position: fixed; right: 20px; bottom: 20px; z-index: 50;
   display: flex; align-items: center; gap: 10px;
   font: inherit; font-weight: 750; font-size: 17px; cursor: pointer;
@@ -123,8 +123,8 @@ footer a { color: #1b3a9e; font-weight: 700; text-decoration: underline; text-un
   padding: 14px 22px; border-radius: 40px;
   box-shadow: 0 6px 18px rgba(0,0,0,.25);
 }
-.emergencia svg { width: 26px; height: 26px; }
-.emergencia:hover { background: #1ebe5a; }
+.flotante svg { width: 26px; height: 26px; }
+.flotante:hover { background: #1ebe5a; }
 footer { padding-bottom: 96px; }
 
 /* VENTANA CON EL FORMULARIO */
@@ -145,6 +145,8 @@ footer { padding-bottom: 96px; }
 }
 .caja input:focus { outline: 3px solid #1b3a9e33; border-color: #1b3a9e; }
 .caja input.con-error { border-color: #c62828; margin-bottom: 4px; }
+.caja .urgente { display: flex; align-items: center; gap: 10px; font-size: 16px; margin: 2px 0 14px; cursor: pointer; }
+.caja .urgente input { width: 22px; height: 22px; margin: 0; padding: 0; accent-color: #c62828; }
 .error { color: #c62828; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
 .error:empty { display: none; }
 .enviar {
@@ -155,6 +157,36 @@ footer { padding-bottom: 96px; }
 .aviso { text-align: center; font-size: 14px; font-weight: 600; margin-top: 10px; }
 
 @media (max-width: 700px) {
-  .emergencia { right: 14px; bottom: 14px; font-size: 16px; padding: 13px 18px; }
+  .flotante { right: 14px; bottom: 14px; font-size: 16px; padding: 13px 18px; }
   footer { padding-bottom: 96px; }
+}
+
+/* MOVIMIENTO DEL BOTÓN FLOTANTE */
+.flotante { transition: transform .2s, background .2s; animation: onda 2.4s ease-out infinite; }
+.flotante:hover { transform: translateY(-3px) scale(1.04); }
+.flotante svg { flex: none; animation: saludo 4.8s ease-in-out infinite; }
+.flotante span { overflow: hidden; white-space: nowrap; max-width: 280px; transition: max-width .35s ease, opacity .25s, margin .35s; }
+
+/* Onda verde que sale del botón */
+@keyframes onda {
+  0% { box-shadow: 0 6px 18px rgba(0,0,0,.25), 0 0 0 0 rgba(37,211,102,.55); }
+  70%, 100% { box-shadow: 0 6px 18px rgba(0,0,0,.25), 0 0 0 18px rgba(37,211,102,0); }
+}
+/* El ícono se mueve como teléfono sonando */
+@keyframes saludo {
+  0%, 80%, 100% { transform: rotate(0); }
+  84%, 92% { transform: rotate(-14deg); }
+  88%, 96% { transform: rotate(14deg); }
+}
+
+/* En celular se hace chico al bajar, para no tapar, y crece al subir */
+@media (max-width: 700px) {
+  .flotante { padding: 14px 17px; }
+  .flotante.chico span { max-width: 0; opacity: 0; margin-left: -10px; }
+}
+
+/* Si el cliente pidió menos movimiento en su teléfono, se queda quieto */
+@media (prefers-reduced-motion: reduce) {
+  .flotante, .flotante svg { animation: none; }
+  .flotante, .flotante span { transition: none; }
 }
