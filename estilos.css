@@ -237,3 +237,12 @@ footer { padding-bottom: 96px; }
   .zona iframe { height: 260px; }
   .caja { padding: 24px 20px; }
 }
+
+/* AVISO DE PRIVACIDAD */
+.privacidad { font-size: 13px; line-height: 1.4; color: #46527a; margin-bottom: 14px; }
+.privacidad a { color: #1b3a9e; font-weight: 700; text-decoration: underline; }
+.documento { max-width: 760px; margin: 0 auto; padding: 44px 24px 60px; }
+.documento h1 { font-size: 38px; margin-bottom: 18px; }
+.documento h2 { font-size: 22px; margin: 28px 0 8px; }
+.documento p, .documento li { margin-bottom: 8px; }
+.documento ul { padding-left: 22px; }
