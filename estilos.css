@@ -190,3 +190,21 @@ footer { padding-bottom: 96px; }
   .flotante, .flotante svg { animation: none; }
   .flotante, .flotante span { transition: none; }
 }
+
+/* CLIMA */
+.clima { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.clima svg { width: 46px; height: 46px; flex: none; }
+.clima strong { font-size: 30px; font-weight: 780; line-height: 1; margin-right: 6px; }
+.clima span { font-weight: 650; }
+.clima small { display: block; font-size: 14px; color: #46527a; margin-top: 3px; }
+.credito { flex-basis: 100%; font-size: 13px; font-weight: 400; color: #46527a; }
+.credito a { color: inherit; font-weight: 400; }
+
+@media (max-width: 700px) {
+  header { gap: 12px; }
+  .clima { gap: 8px; }
+  .clima svg { width: 34px; height: 34px; }
+  .clima strong { display: block; font-size: 24px; margin: 0; }
+  .clima span { display: block; font-size: 13px; line-height: 1.2; max-width: 84px; }
+  .clima small { display: none; }
+}

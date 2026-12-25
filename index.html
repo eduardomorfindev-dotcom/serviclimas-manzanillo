@@ -12,6 +12,16 @@
   <!-- MENÚ DE ARRIBA -->
   <header>
     <img src="imagenes/logo.svg" alt="ServiClimas Manzanillo">
+
+    <!-- CLIMA DE MANZANILLO (lo llena app.js; si falla, no se ve) -->
+    <div class="clima" id="clima" hidden>
+      <svg id="clima-icono" viewBox="0 0 48 48" aria-hidden="true"></svg>
+      <div>
+        <strong id="clima-grados"></strong>
+        <span id="clima-texto"></span>
+        <small>Manzanillo, ahora</small>
+      </div>
+    </div>
   </header>
 
   <!-- PORTADA -->
@@ -67,6 +77,7 @@
     <p>ServiClimas Manzanillo</p>
     <p>Servicio en Manzanillo, Colima</p>
     <a href="https://www.facebook.com/share/1FSMrqZEUP/" target="_blank" rel="noopener">Síguenos en Facebook</a>
+    <small class="credito" id="clima-credito" hidden>Clima: datos de <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small>
   </footer>
 
   <!-- BOTÓN FLOTANTE: PEDIR SERVICIO -->
