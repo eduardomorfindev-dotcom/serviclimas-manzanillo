@@ -44,19 +44,63 @@
     </section>
   </main>
 
-  <!-- SI NO SABE CUÁL NECESITA -->
-  <section class="preguntar">
+  <!-- CALCULADORA: ¿CUÁNTAS TONELADAS NECESITA? -->
+  <section class="preguntar" id="calculadora">
     <div>
       <h2>¿No sabes cuál necesitas?</h2>
-      <p>Dinos qué espacio quieres enfriar y te recomendamos la capacidad. También pregunta si no ves el equipo que buscas.</p>
+      <p>Escribe las medidas del lugar y te decimos de cuántas toneladas ocupas el aire. Es para espacios totalmente cerrados.</p>
+      <p class="otro">¿Buscas otro equipo? <a href="https://wa.me/523141193521?text=*P%C3%81GINA%20WEB%20-%20EQUIPO*%0AHola,%20busco%20un%20equipo%20que%20no%20vi%20en%20la%20p%C3%A1gina.">Pregúntanos por WhatsApp</a></p>
     </div>
-    <form id="form-pregunta" novalidate>
-      <label for="necesita">¿Qué necesitas?</label>
-      <input id="necesita" type="text" placeholder="Ej. Un aire para mi recámara" aria-describedby="error-necesita">
-      <p class="error" id="error-necesita" aria-live="polite"></p>
-      <label for="tamano">Tamaño del lugar (opcional)</label>
-      <input id="tamano" type="text" placeholder="Ej. 4 x 4 metros">
-      <button type="submit" class="enviar">Preguntar por WhatsApp</button>
+    <form id="form-calculadora" novalidate>
+      <label for="lugar">¿Qué quieres enfriar?</label>
+      <select id="lugar">
+        <option>Recámara</option>
+        <option>Sala o comedor</option>
+        <option>Cocina</option>
+        <option>Oficina</option>
+        <option>Local o negocio</option>
+        <option>Otro lugar</option>
+      </select>
+
+      <div class="medidas">
+        <div>
+          <label for="largo">Largo en metros</label>
+          <input id="largo" type="text" inputmode="decimal" placeholder="Ej. 4" autocomplete="off">
+        </div>
+        <div>
+          <label for="ancho">Ancho en metros</label>
+          <input id="ancho" type="text" inputmode="decimal" placeholder="Ej. 3.5" autocomplete="off">
+        </div>
+      </div>
+      <p class="error" id="error-medidas" aria-live="polite"></p>
+
+      <div class="medidas">
+        <div>
+          <label for="personas">¿Cuántas personas?</label>
+          <input id="personas" type="text" inputmode="numeric" value="2" autocomplete="off">
+        </div>
+        <div>
+          <label for="computadoras">¿Cuántas computadoras?</label>
+          <input id="computadoras" type="text" inputmode="numeric" value="0" autocomplete="off">
+        </div>
+      </div>
+
+      <label for="techo">¿De qué es el techo?</label>
+      <select id="techo">
+        <option value="losa">Losa o concreto</option>
+        <option value="lamina">Lámina</option>
+      </select>
+
+      <label class="sol" for="sol"><input id="sol" type="checkbox"> Le pega mucho el sol</label>
+
+      <div class="resultado" id="resultado" aria-live="polite" hidden>
+        <p id="metros"></p>
+        <strong id="respuesta"></strong>
+        <ul id="desglose"></ul>
+        <p id="nota"></p>
+      </div>
+
+      <button type="submit" class="enviar" id="calcular">Calcular</button>
     </form>
   </section>
 
@@ -65,7 +109,7 @@
     <p>ServiClimas Manzanillo</p>
     <p>Servicio en Manzanillo, Colima</p>
     <a href="https://www.facebook.com/share/1FSMrqZEUP/" target="_blank" rel="noopener">Síguenos en Facebook</a>
-    <small class="credito">Las fotos son de referencia; el equipo puede variar según marca y capacidad. Todo está sujeto a disponibilidad.</small>
+    <small class="credito">Las fotos son de referencia; el equipo puede variar según marca y capacidad. Todo está sujeto a disponibilidad. La calculadora es una guía: usa la tabla de Profeco para la zona de Colima y los ajustes de Energy Star por sol, personas y cocina.</small>
   </footer>
 
   <script src="equipos.js"></script>

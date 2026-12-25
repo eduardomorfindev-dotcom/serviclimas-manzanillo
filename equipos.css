@@ -6,10 +6,10 @@
 .presenta img[src*="minisplits"] { height: auto; }
 .presenta h2 { margin: 16px 0 6px; }
 
-.capacidades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.capacidades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .equipo { border: 1px solid #d3dbee; border-radius: 14px; padding: 20px; }
-.equipo h3 { font-size: 20px; white-space: nowrap; }
-.equipo h3 strong { font-size: 58px; font-weight: 800; line-height: .9; color: #1b3a9e; }
+.equipo h3 { font-size: 17px; white-space: nowrap; }
+.equipo h3 strong { font-size: 50px; font-weight: 800; line-height: .9; color: #1b3a9e; }
 .voltaje { min-height: 25px; margin: 6px 0 12px; font-weight: 700; color: #146c37; }
 .equipo label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
 .equipo select {
@@ -19,10 +19,27 @@
 .equipo select:focus-visible { outline: 3px solid #1b3a9e; outline-offset: 2px; }
 .equipo .pedir { width: 100%; padding: 12px; margin-top: 4px; }
 
-@media (max-width: 960px) {
+/* CALCULADORA */
+.preguntar .otro { margin-top: 18px; }
+.preguntar .otro a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.preguntar select {
+  width: 100%; font: inherit; color: #14204a; background: white;
+  border: 1.5px solid #c5cfe6; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
+}
+.preguntar select:focus { outline: 3px solid #1b3a9e33; border-color: #1b3a9e; }
+.medidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.preguntar .sol { display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 14px; cursor: pointer; }
+.preguntar .sol input { width: 22px; height: 22px; margin: 0; padding: 0; accent-color: #1b3a9e; }
+.resultado { background: #e8effc; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+.resultado strong { display: block; font-size: 25px; font-weight: 800; line-height: 1.15; color: #1b3a9e; margin: 4px 0 6px; }
+.resultado p { font-size: 15px; }
+.resultado ul { font-size: 15px; padding-left: 18px; margin: 0 0 8px; }
+.resultado ul:empty { display: none; }
+
+@media (max-width: 1140px) {
   .familia { grid-template-columns: 1fr; gap: 18px; }
 }
-@media (max-width: 700px) {
+@media (max-width: 860px) {
   .capacidades { grid-template-columns: 1fr; }
   .presenta img { height: 170px; }
   .equipo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-items: end; padding: 16px; }
