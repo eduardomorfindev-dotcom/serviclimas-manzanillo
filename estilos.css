@@ -51,7 +51,7 @@ main { padding: 44px max(48px, calc(50vw - 560px)) 40px; }
 main h2 { font-size: 32px; margin-bottom: 22px; }
 .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .tarjeta img { display: block; width: 100%; height: 215px; object-fit: cover; border-radius: 14px; margin-bottom: 14px; }
-#equipos img { border: 1px solid #d3dbee; }
+#equipos img { border: 1px solid #d3dbee; object-fit: contain; object-position: bottom; background: white; }
 .tarjeta h3 { font-size: 23px; }
 .tarjeta p { margin-top: 4px; }
 .tarjeta span {
@@ -81,7 +81,6 @@ footer a { color: #1b3a9e; font-weight: 700; text-decoration: underline; text-un
   header nav { display: none; }
   header .telefono { margin-left: auto; }
   .portada .foto { width: 45%; }
-  #equipos img { object-fit: contain; }
   .portada .texto { padding-right: 45%; }
   .portada .telefono { display: block; margin: 16px 0 0; }
 }
@@ -104,7 +103,6 @@ footer a { color: #1b3a9e; font-weight: 700; text-decoration: underline; text-un
   .tarjetas { grid-template-columns: 1fr; gap: 16px; }
   .tarjeta { display: grid; grid-template-columns: 130px 1fr; column-gap: 14px; }
   .tarjeta img { height: 112px; margin: 0; grid-row: 1 / 4; }
-  #equipos img { object-fit: contain; }
   .tarjeta h3 { font-size: 19px; }
   .tarjeta p, .tarjeta span { font-size: 15px; }
 
@@ -119,12 +117,12 @@ footer a { color: #1b3a9e; font-weight: 700; text-decoration: underline; text-un
   position: fixed; right: 20px; bottom: 20px; z-index: 50;
   display: flex; align-items: center; gap: 10px;
   font: inherit; font-weight: 750; font-size: 17px; cursor: pointer;
-  background: #25d366; color: white; border: 0;
+  background: #0e7c3f; color: white; border: 0;
   padding: 14px 22px; border-radius: 40px;
   box-shadow: 0 6px 18px rgba(0,0,0,.25);
 }
 .flotante svg { width: 26px; height: 26px; }
-.flotante:hover { background: #1ebe5a; }
+.flotante:hover { background: #0b6633; }
 footer { padding-bottom: 96px; }
 
 /* VENTANA CON EL FORMULARIO */
@@ -151,9 +149,9 @@ footer { padding-bottom: 96px; }
 .error:empty { display: none; }
 .enviar {
   width: 100%; font: inherit; font-size: 18px; font-weight: 750; cursor: pointer;
-  background: #25d366; color: white; border: 0; border-radius: 30px; padding: 15px; margin-top: 4px;
+  background: #0e7c3f; color: white; border: 0; border-radius: 30px; padding: 15px; margin-top: 4px;
 }
-.enviar:hover { background: #1ebe5a; }
+.enviar:hover { background: #0b6633; }
 .aviso { text-align: center; font-size: 14px; font-weight: 600; margin-top: 10px; }
 
 @media (max-width: 700px) {
@@ -169,8 +167,8 @@ footer { padding-bottom: 96px; }
 
 /* Onda verde que sale del botón */
 @keyframes onda {
-  0% { box-shadow: 0 6px 18px rgba(0,0,0,.25), 0 0 0 0 rgba(37,211,102,.55); }
-  70%, 100% { box-shadow: 0 6px 18px rgba(0,0,0,.25), 0 0 0 18px rgba(37,211,102,0); }
+  0% { box-shadow: 0 6px 18px rgba(0,0,0,.25), 0 0 0 0 rgba(14,124,63,.55); }
+  70%, 100% { box-shadow: 0 6px 18px rgba(0,0,0,.25), 0 0 0 18px rgba(14,124,63,0); }
 }
 /* El ícono se mueve como teléfono sonando */
 @keyframes saludo {
@@ -179,10 +177,10 @@ footer { padding-bottom: 96px; }
   88%, 96% { transform: rotate(14deg); }
 }
 
-/* En celular se hace chico al bajar, para no tapar, y crece al subir */
+/* Se hace chico al bajar, para no tapar, y crece al subir */
+.flotante.chico span { max-width: 0; opacity: 0; margin-left: -10px; }
 @media (max-width: 700px) {
   .flotante { padding: 14px 17px; }
-  .flotante.chico span { max-width: 0; opacity: 0; margin-left: -10px; }
 }
 
 /* Si el cliente pidió menos movimiento en su teléfono, se queda quieto */

@@ -81,15 +81,13 @@ const simple = texto => texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u
 
 // Dibuja una pieza
 function dibujarPieza(p) {
-  const caja = crear("article", "pieza");
+  const caja = crear("article", p.foto ? "pieza con-foto" : "pieza");
   if (p.foto) {
     const img = crear("img");
     img.src = "imagenes/piezas/" + p.foto;
     img.alt = p.nombre;
     img.loading = "lazy";
     caja.append(img);
-  } else {
-    caja.append(crear("div", "sin-foto", "Foto pronto"));
   }
 
   const datos = crear("div", "datos");

@@ -115,16 +115,6 @@ formulario.addEventListener("submit", e => {
   window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje);
 });
 
-// BOTÓN FLOTANTE: se hace chico al bajar y crece al subir (en celular)
-const flotante = document.querySelector(".flotante");
-let ultimaPosicion = 0;
-window.addEventListener("scroll", () => {
-  const posicion = Math.max(0, window.scrollY);
-  if (Math.abs(posicion - ultimaPosicion) < 8) return;
-  flotante.classList.toggle("chico", posicion > ultimaPosicion && posicion > 80);
-  ultimaPosicion = posicion;
-}, { passive: true });
-
 // CLIMA DE MANZANILLO
 // Pide la temperatura a MET Norway (gratis y sin clave) y la pone arriba a la derecha.
 const URL_CLIMA = "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=19.0522&lon=-104.3158";

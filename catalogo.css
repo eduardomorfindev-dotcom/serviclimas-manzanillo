@@ -15,16 +15,16 @@
 /* PIEZAS */
 main h2 { font-size: 25px; margin: 34px 0 14px; }
 main h2:first-child { margin-top: 0; }
-.piezas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.pieza { display: grid; grid-template-columns: 132px 1fr; gap: 18px; border: 1px solid #d3dbee; border-radius: 14px; padding: 12px; }
-.pieza img, .sin-foto { width: 132px; height: 132px; border-radius: 8px; }
+.piezas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pieza { border: 1px solid #d3dbee; border-radius: 14px; padding: 16px; }
+.con-foto { display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: center; }
+.pieza img { width: 116px; height: 116px; border-radius: 8px; }
 .pieza img { object-fit: cover; }
-.sin-foto { background: #edf1f9; color: #46527a; font-size: 14px; display: grid; place-items: center; }
 .datos { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 9px; min-width: 0; }
 .datos h3 { font-size: 18px; line-height: 1.2; letter-spacing: -.01em; }
 .datos select {
   font: inherit; font-size: 16px; color: #14204a; background: white; width: 100%; max-width: 210px;
-  border: 1.5px solid #c5cfe6; border-radius: 10px; padding: 7px 10px;
+  border: 1.5px solid #c5cfe6; border-radius: 10px; padding: 9px 10px; min-height: 42px;
 }
 .pedir {
   font: inherit; font-size: 16px; font-weight: 750; cursor: pointer;
@@ -49,19 +49,18 @@ main h2:first-child { margin-top: 0; }
 }
 .preguntar input:focus { outline: 3px solid #1b3a9e33; border-color: #1b3a9e; }
 .preguntar input.con-error { border-color: #c62828; margin-bottom: 4px; }
-footer { padding-bottom: 30px; }
 
 /* PANTALLA CHICA */
 @media (max-width: 960px) {
-  .piezas { grid-template-columns: 1fr; }
+  .piezas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .preguntar { gap: 30px; }
 }
 @media (max-width: 700px) {
   .encabezado { padding: 28px 18px; }
   .encabezado h1 { font-size: 31px; }
-  .pieza { grid-template-columns: 96px 1fr; gap: 14px; }
-  .pieza img, .sin-foto { width: 96px; height: 96px; }
+  .piezas { grid-template-columns: 1fr; gap: 10px; }
+  .con-foto { grid-template-columns: 96px 1fr; gap: 14px; }
+  .pieza img { width: 96px; height: 96px; }
   .preguntar { grid-template-columns: 1fr; gap: 20px; padding: 30px 18px; }
   .preguntar h2 { font-size: 27px; }
-  footer { padding-bottom: 26px; }
 }
