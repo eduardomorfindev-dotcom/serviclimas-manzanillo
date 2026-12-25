@@ -1,0 +1,67 @@
+/* PÁGINA DEL CATÁLOGO (usa también estilos.css) */
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.volver { margin-left: auto; color: #1b3a9e; font-weight: 700; white-space: nowrap; }
+
+/* TÍTULO Y BUSCADOR */
+.encabezado { background: #1b3a9e; color: white; padding: 44px max(48px, calc(50vw - 560px)); }
+.encabezado h1 { font-size: 40px; }
+.encabezado p { font-size: 18px; margin: 12px 0 22px; }
+.encabezado input {
+  width: 100%; max-width: 560px; font: inherit; font-size: 18px; color: #14204a; background: white;
+  border: 0; border-radius: 30px; padding: 16px 24px;
+}
+.encabezado input:focus { outline: 4px solid #ffb61e; }
+
+/* PIEZAS */
+main h2 { font-size: 25px; margin: 34px 0 14px; }
+main h2:first-child { margin-top: 0; }
+.piezas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.pieza { display: grid; grid-template-columns: 132px 1fr; gap: 18px; border: 1px solid #d3dbee; border-radius: 14px; padding: 12px; }
+.pieza img, .sin-foto { width: 132px; height: 132px; border-radius: 8px; }
+.pieza img { object-fit: cover; }
+.sin-foto { background: #edf1f9; color: #46527a; font-size: 14px; display: grid; place-items: center; }
+.datos { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 9px; min-width: 0; }
+.datos h3 { font-size: 18px; line-height: 1.2; letter-spacing: -.01em; }
+.datos select {
+  font: inherit; font-size: 16px; color: #14204a; background: white; width: 100%; max-width: 210px;
+  border: 1.5px solid #c5cfe6; border-radius: 10px; padding: 7px 10px;
+}
+.pedir {
+  font: inherit; font-size: 16px; font-weight: 750; cursor: pointer;
+  background: #ffb61e; color: #14204a; border: 0; border-radius: 22px; padding: 10px 18px;
+}
+.pedir:hover { background: #ffc64d; }
+.pedir:focus-visible, .datos select:focus-visible { outline: 3px solid #1b3a9e; outline-offset: 2px; }
+.vacio { text-align: center; padding: 30px 0; }
+.vacio p { font-size: 19px; margin-bottom: 16px; overflow-wrap: anywhere; }
+
+/* ¿NO ENCUENTRAS TU PIEZA? */
+.preguntar {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;
+  background: #11246f; color: white; padding: 40px max(48px, calc(50vw - 560px));
+}
+.preguntar h2 { font-size: 32px; margin-bottom: 10px; }
+.preguntar form { background: white; color: #14204a; border-radius: 16px; padding: 24px; }
+.preguntar label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.preguntar input {
+  width: 100%; font: inherit; color: #14204a;
+  border: 1.5px solid #c5cfe6; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
+}
+.preguntar input:focus { outline: 3px solid #1b3a9e33; border-color: #1b3a9e; }
+.preguntar input.con-error { border-color: #c62828; margin-bottom: 4px; }
+footer { padding-bottom: 30px; }
+
+/* PANTALLA CHICA */
+@media (max-width: 960px) {
+  .piezas { grid-template-columns: 1fr; }
+  .preguntar { gap: 30px; }
+}
+@media (max-width: 700px) {
+  .encabezado { padding: 28px 18px; }
+  .encabezado h1 { font-size: 31px; }
+  .pieza { grid-template-columns: 96px 1fr; gap: 14px; }
+  .pieza img, .sin-foto { width: 96px; height: 96px; }
+  .preguntar { grid-template-columns: 1fr; gap: 20px; padding: 30px 18px; }
+  .preguntar h2 { font-size: 27px; }
+  footer { padding-bottom: 26px; }
+}

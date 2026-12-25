@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de refacciones | ServiClimas Manzanillo</title>
+  <meta name="description" content="Refacciones para refrigerador en Manzanillo: relays, capacitores, compresores, tarjetas, termostatos y más. Pregunta por WhatsApp.">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="catalogo.css">
+</head>
+<body>
+
+  <!-- MENÚ DE ARRIBA -->
+  <header>
+    <a href="index.html"><img src="imagenes/logo.svg" alt="ServiClimas Manzanillo, ir al inicio"></a>
+    <a class="volver" href="index.html">← Inicio</a>
+  </header>
+
+  <!-- TÍTULO Y BUSCADOR -->
+  <section class="encabezado">
+    <h1>Refacciones para refrigerador</h1>
+    <p>Busca tu pieza y pregunta por WhatsApp si la tenemos y cuánto cuesta.</p>
+    <label class="oculto" for="buscar">Buscar pieza</label>
+    <input id="buscar" type="search" placeholder="Busca: capacitor, timer, empaque..." autocomplete="off">
+  </section>
+
+  <!-- PIEZAS (las llena catalogo.js) -->
+  <main id="catalogo"></main>
+
+  <!-- SI NO ENCUENTRA SU PIEZA -->
+  <section class="preguntar" id="preguntar">
+    <div>
+      <h2>¿No encuentras tu pieza?</h2>
+      <p>Pregúntanos si la tenemos. Por WhatsApp nos puedes mandar foto de la pieza.</p>
+    </div>
+    <form id="form-pregunta" novalidate>
+      <label for="pieza">¿Qué pieza buscas?</label>
+      <input id="pieza" type="text" aria-describedby="error-pieza">
+      <p class="error" id="error-pieza" aria-live="polite"></p>
+      <label for="aparato">Marca y modelo de tu refrigerador (opcional)</label>
+      <input id="aparato" type="text" placeholder="Ej. Mabe, y el modelo de la etiqueta">
+      <button type="submit" class="enviar">Preguntar por WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p>ServiClimas Manzanillo</p>
+    <p>Servicio en Manzanillo, Colima</p>
+    <a href="https://www.facebook.com/share/1FSMrqZEUP/" target="_blank" rel="noopener">Síguenos en Facebook</a>
+    <small class="credito">Las fotos son de referencia; la pieza puede variar. Fotos recortadas, de Wikimedia Commons:
+      <a href="https://commons.wikimedia.org/wiki/File:Compressor_Danfoss_SC18CL.jpg">compresor</a>, Лобачев Владимир (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>);
+      <a href="https://commons.wikimedia.org/wiki/File:ATEA_refridgerator_thermostat.JPG">termostato</a>, Nillerdk (<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>);
+      <a href="https://commons.wikimedia.org/wiki/File:Defrost_timer.jpg">timer</a>, Tinss (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>);
+      <a href="https://commons.wikimedia.org/wiki/File:NTC_bead.jpg">sensor</a>, Ansgar Hellwig (<a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.en">CC BY-SA 2.0 DE</a>);
+      <a href="https://commons.wikimedia.org/wiki/File:Ice_Maker_(5880685531).jpg">fábrica de hielo</a>, NIST (dominio público).</small>
+  </footer>
+
+  <script src="catalogo.js"></script>
+</body>
+</html>

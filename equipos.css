@@ -1,0 +1,33 @@
+/* PÁGINA DE VENTA DE EQUIPOS (usa también estilos.css y catalogo.css) */
+.encabezado p { margin-bottom: 0; }
+.familia { display: grid; grid-template-columns: 330px 1fr; gap: 30px; align-items: start; }
+.familia + .familia { margin-top: 46px; }
+.presenta img { display: block; width: 100%; height: 200px; object-fit: cover; border-radius: 14px; }
+.presenta img[src*="minisplits"] { height: auto; }
+.presenta h2 { margin: 16px 0 6px; }
+
+.capacidades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.equipo { border: 1px solid #d3dbee; border-radius: 14px; padding: 20px; }
+.equipo h3 { font-size: 20px; white-space: nowrap; }
+.equipo h3 strong { font-size: 58px; font-weight: 800; line-height: .9; color: #1b3a9e; }
+.voltaje { min-height: 25px; margin: 6px 0 12px; font-weight: 700; color: #146c37; }
+.equipo label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+.equipo select {
+  display: block; width: 100%; margin-top: 5px; font: inherit; font-size: 16px; font-weight: 400; color: #14204a;
+  background: white; border: 1.5px solid #c5cfe6; border-radius: 10px; padding: 9px 10px;
+}
+.equipo select:focus-visible { outline: 3px solid #1b3a9e; outline-offset: 2px; }
+.equipo .pedir { width: 100%; padding: 12px; margin-top: 4px; }
+
+@media (max-width: 960px) {
+  .familia { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (max-width: 700px) {
+  .capacidades { grid-template-columns: 1fr; }
+  .presenta img { height: 170px; }
+  .equipo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-items: end; padding: 16px; }
+  .equipo h3 { align-self: center; }
+  .voltaje { text-align: right; min-height: 0; margin: 0; align-self: center; }
+  .equipo label { margin: 12px 0; }
+  .equipo .pedir { grid-column: 1 / -1; }
+}
