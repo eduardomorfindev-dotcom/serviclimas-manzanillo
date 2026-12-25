@@ -4,20 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ServiClimas Manzanillo | Aire acondicionado y refrigeración</title>
-  <meta name="description" content="Venta, instalación y servicio de aire acondicionado y refrigeración en Manzanillo, El Colomo y Tapeixtles. Pide por WhatsApp: 314 119 3521.">
-
-  <!-- ÍCONO DE LA PESTAÑA -->
-  <link rel="icon" type="image/png" href="imagenes/icono.png">
-  <link rel="apple-touch-icon" href="imagenes/icono.png">
-
-  <!-- CÓMO SE VE EL LINK AL COMPARTIRLO (WhatsApp, Facebook) -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ServiClimas Manzanillo | Aire acondicionado y refrigeración">
-  <meta property="og:description" content="Todo para tu aire acondicionado y refrigeración en un solo lugar. Pide tu servicio por WhatsApp.">
-  <meta property="og:image" content="https://eduardomorfindev-dotcom.github.io/serviclimas-manzanillo/imagenes/puerto.jpg">
-  <meta property="og:url" content="https://eduardomorfindev-dotcom.github.io/serviclimas-manzanillo/">
-  <meta property="og:locale" content="es_MX">
-
+  <meta name="description" content="Servicio, equipos y refacciones de aire acondicionado y refrigeración en Manzanillo. Pide por WhatsApp: 314 119 3521.">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -25,13 +12,8 @@
   <!-- MENÚ DE ARRIBA -->
   <header>
     <img src="imagenes/logo.png" alt="ServiClimas Manzanillo">
-    <nav>
-      <a href="#servicios-lista">Servicios</a>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#preguntas">Preguntas</a>
-    </nav>
     <a class="telefono" href="tel:+523141193521">314 119 3521</a>
-    <a class="boton" href="#pedir">WhatsApp</a>
+    <a class="boton" href="https://wa.me/523141193521?text=Hola,%20quiero%20información">WhatsApp</a>
   </header>
 
   <!-- PORTADA -->
@@ -39,8 +21,8 @@
     <div class="foto"></div>
     <div class="texto">
       <h1>Todo para tu aire acondicionado y refrigeración en un solo lugar</h1>
-      <p>Atendemos casas, negocios y empresas en Manzanillo, El Colomo y Tapeixtles.</p>
-      <a class="boton" href="#pedir">Pedir servicio por WhatsApp</a>
+      <p>Atendemos casas, negocios y empresas en Manzanillo.</p>
+      <a class="boton" href="https://wa.me/523141193521?text=Hola,%20necesito%20un%20servicio">Pedir servicio por WhatsApp</a>
     </div>
   </section>
 
@@ -49,21 +31,21 @@
     <h2>¿Qué necesitas?</h2>
     <div class="tarjetas">
 
-      <a class="tarjeta" id="servicios" href="#pedir">
+      <a class="tarjeta" id="servicios" href="https://wa.me/523141193521?text=Hola,%20necesito%20servicio%20técnico">
         <img src="imagenes/servicio.jpg" alt="Hotel, industria, puerto y equipos de aire en azotea">
         <h3>Servicio técnico</h3>
         <p>Reparación, instalación y mantenimiento.</p>
         <span>Pedir servicio</span>
       </a>
 
-      <a class="tarjeta" id="equipos" href="#pedir">
+      <a class="tarjeta" id="equipos" href="https://wa.me/523141193521?text=Hola,%20quiero%20cotizar%20un%20equipo">
         <img src="imagenes/equipos.jpg" alt="Minisplits Mabe, Daikin y Mirage">
         <h3>Venta de equipos</h3>
-        <p>Equipos nuevos con instalación incluida.</p>
+        <p>Mabe, Daikin y Mirage, para casa y negocio.</p>
         <span>Cotizar equipo</span>
       </a>
 
-      <a class="tarjeta" id="refacciones" href="#pedir">
+      <a class="tarjeta" id="refacciones" href="https://wa.me/523141193521?text=Hola,%20busco%20una%20refacción">
         <img src="imagenes/refacciones.jpg" alt="Tubería de cobre, capacitores y relevador">
         <h3>Refacciones</h3>
         <p>Relevadores, cable y material eléctrico.</p>
@@ -73,179 +55,13 @@
     </div>
   </main>
 
-  <!-- FORMULARIO PARA PEDIR SERVICIO (filtro antes de WhatsApp) -->
-  <section class="pedir" id="pedir">
-    <h2>Pide tu servicio</h2>
-    <p class="zonas">Atendemos Manzanillo, El Colomo, Tapeixtles y zonas cercanas.</p>
-    <p class="sub">¿Para quién es el servicio?</p>
-
-    <div class="elige">
-      <button type="button" class="opcion" data-tipo="casa">Para mi casa<small>Departamento o casa habitación</small></button>
-      <button type="button" class="opcion" data-tipo="empresa">Para mi empresa<small>Negocio, hotel, oficina o industria</small></button>
-    </div>
-
-    <form id="formulario" novalidate hidden>
-      <p class="tipo-elegido"><span id="tipo-texto"></span> <button type="button" id="cambiar">← Cambiar</button></p>
-
-      <div class="solo-empresa">
-        <label for="empresa">Nombre de la empresa <span class="opcional">(opcional)</span></label>
-        <input id="empresa" type="text" autocomplete="organization">
-      </div>
-
-      <div class="fila">
-        <div>
-          <label for="nombre">Tu nombre <span class="obligatorio">*</span></label>
-          <input id="nombre" type="text" autocomplete="name" aria-describedby="error-nombre">
-          <p class="error" id="error-nombre" aria-live="polite"></p>
-        </div>
-        <div class="solo-empresa">
-          <label for="puesto">Tu puesto <span class="opcional">(opcional)</span></label>
-          <input id="puesto" type="text" autocomplete="organization-title">
-        </div>
-      </div>
-
-      <label for="domicilio">Domicilio completo (calle, número y colonia) <span class="obligatorio">*</span></label>
-      <input id="domicilio" type="text" autocomplete="street-address" placeholder="Ej. Av. Audiencia 123, Valle de las Garzas" aria-describedby="error-domicilio">
-      <p class="error" id="error-domicilio" aria-live="polite"></p>
-
-      <fieldset>
-        <legend>¿Qué equipo es? <span class="opcional">(opcional)</span></legend>
-        <div class="chips">
-          <label><input type="radio" name="equipo" value="Aire acondicionado"><span>Aire acondicionado</span></label>
-          <label><input type="radio" name="equipo" value="Refrigeración"><span>Refrigeración</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>¿Qué necesitas? <span class="opcional">(opcional)</span></legend>
-        <div class="chips" id="servicios-opciones"></div>
-      </fieldset>
-
-      <button type="submit" class="enviar">Enviar por WhatsApp</button>
-      <p class="aviso-enviar">Se abrirá WhatsApp con tu mensaje listo. Solo presiona enviar ➤</p>
-      <p class="privacidad">Tus datos solo se usan para tu servicio. Te contestamos por WhatsApp para confirmar tu cita.</p>
-      <p class="sin-whatsapp">¿No tienes WhatsApp? Llámanos al <a href="tel:+523141193521">314 119 3521</a></p>
-    </form>
-  </section>
-
-  <!-- SERVICIOS DETALLADOS -->
-  <section class="lista" id="servicios-lista">
-    <h2>Nuestros servicios</h2>
-    <div class="servicios">
-      <div>
-        <h3>Venta e instalación de minisplit</h3>
-        <p>Equipos nuevos con instalación incluida. Recomendamos Daikin y Carrier por calidad y duración; Mirage como opción económica.</p>
-      </div>
-      <div>
-        <h3>Mantenimiento preventivo</h3>
-        <p>Limpieza y revisión para que tu equipo enfríe bien y gaste menos luz.</p>
-      </div>
-      <div>
-        <h3>Carga de gas</h3>
-        <p>Revisamos fugas y cargamos el gas que tu equipo necesita.</p>
-      </div>
-      <div>
-        <h3>Fallas eléctricas y tarjetas</h3>
-        <p>Reparamos fallas eléctricas. Las tarjetas electrónicas dañadas se reemplazan, no se reparan.</p>
-      </div>
-      <div>
-        <h3>Instalación eléctrica y tierra física</h3>
-        <p>Si tu casa no tiene tierra física o el cableado está viejo, hacemos la instalación nueva para tu aire en la misma visita.</p>
-      </div>
-      <div>
-        <h3>Reubicación de equipos</h3>
-        <p>Recogemos el gas, bajamos el equipo y lo reinstalamos donde lo necesites.</p>
-      </div>
-      <div>
-        <h3>Refrigeración comercial</h3>
-        <p>Equipos de refrigeración para negocios y empresas.</p>
-      </div>
-      <div>
-        <h3>Cámaras frías</h3>
-        <p>Instalación, mantenimiento y reparación de cámaras frías.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- QUIÉNES SOMOS -->
-  <section class="nosotros" id="nosotros">
-    <div>
-      <p class="etiqueta">Quiénes somos</p>
-      <h2>ServiClimas Manzanillo: Ingeniería y Soluciones Integrales</h2>
-      <p>Somos un negocio de Manzanillo dedicado al aire acondicionado y la refrigeración. Vendemos, instalamos y reparamos equipos para casas, negocios y empresas.</p>
-      <p>Nuestra experiencia viene de la refrigeración industrial del puerto: trabajamos con contenedores refrigerados de <strong>Thermo King, Carrier, StarCool y Daikin</strong>, haciendo reparaciones, pruebas PTI, mantenimiento y cambios de compresor y condensadores.</p>
-      <p>Esa misma exigencia la llevamos a cada aire acondicionado que instalamos en tu casa o negocio.</p>
-    </div>
-    <ul class="datos">
-      <li><strong>Refrigeración industrial</strong> Experiencia en contenedores del puerto</li>
-      <li><strong>Trabajo bien hecho</strong> Vacío y tierra física en cada instalación</li>
-      <li><strong>Atención directa</strong> Por WhatsApp, sin intermediarios</li>
-    </ul>
-  </section>
-
-  <!-- DATOS PRÁCTICOS -->
-  <section class="practico">
-    <div>
-      <h2>Información útil</h2>
-      <ul>
-        <li><strong>Zonas:</strong> Manzanillo, El Colomo, Tapeixtles y zonas cercanas. Misma tarifa de visita en todas.</li>
-        <li><strong>Horario:</strong> según agenda. Si hay espacio, te atendemos el mismo día.</li>
-        <li><strong>Pagos:</strong> efectivo o transferencia, al terminar el trabajo. Por ahora no aceptamos tarjeta.</li>
-        <li><strong>Factura:</strong> sí damos factura (CFDI) si la pides.</li>
-        <li><strong>Correo:</strong> <a href="mailto:aireacondicionadoscm@hotmail.com">aireacondicionadoscm@hotmail.com</a></li>
-      </ul>
-    </div>
-    <iframe class="mapa" title="Mapa de Manzanillo, Colima" loading="lazy"
-      src="https://www.google.com/maps?q=Manzanillo,+Colima,+México&output=embed"></iframe>
-  </section>
-
-  <!-- PREGUNTAS FRECUENTES -->
-  <section class="preguntas" id="preguntas">
-    <h2>Preguntas frecuentes</h2>
-
-    <details>
-      <summary>¿De cuántas toneladas necesito mi aire?</summary>
-      <p>Depende del tamaño del cuarto y del clima de tu zona. Mándanos por WhatsApp las medidas del espacio y te hacemos el cálculo exacto con datos del clima de Manzanillo.</p>
-    </details>
-
-    <details>
-      <summary>¿Cuánto cuesta la instalación?</summary>
-      <p>La instalación base cuesta <strong>$1,500 MXN</strong>. Incluye casa de un piso o primer nivel, kit de tubería de 4 metros y que ya tengas la conexión eléctrica lista. La tubería extra, la azotea o el segundo piso y las maniobras especiales se cotizan aparte.</p>
-    </details>
-
-    <details>
-      <summary>¿Cuánto tarda una instalación?</summary>
-      <p>De 2 a 3 horas si solo es el equipo. Si también hacemos instalación eléctrica, puede tardar más.</p>
-    </details>
-
-    <details>
-      <summary>¿Piden anticipo?</summary>
-      <p>No en una instalación estándar. Si lleva instalación eléctrica nueva, pedimos un anticipo para los materiales.</p>
-    </details>
-
-    <details>
-      <summary>¿Cómo puedo pagar?</summary>
-      <p>En efectivo o por transferencia, en el momento en que terminamos el trabajo. No manejamos crédito y por ahora no aceptamos tarjeta.</p>
-    </details>
-
-    <details>
-      <summary>¿Dan factura?</summary>
-      <p>Sí. Pídela y te la entregamos el mismo día o en unos días hábiles, según la carga de contabilidad.</p>
-    </details>
-
-    <details>
-      <summary>Vivo frente a la playa, ¿la garantía es igual?</summary>
-      <p>No. En zonas húmedas o frente a la playa la garantía de instalación es de 1 mes, porque el salitre daña el equipo mucho más rápido.</p>
-    </details>
-  </section>
-
   <!-- EMPRESAS -->
   <section class="empresas" id="empresas">
     <div>
       <h2>Empresas y puerto</h2>
       <p>Hoteles, agencias, transportes y embarcaciones. Contratos de mantenimiento.</p>
     </div>
-    <a class="boton" href="#pedir" data-tipo="empresa">Pedir cotización</a>
+    <a class="boton" href="https://wa.me/523141193521?text=Hola,%20quiero%20una%20cotización%20para%20mi%20empresa">Pedir cotización</a>
   </section>
 
   <!-- PIE DE PÁGINA -->
@@ -255,12 +71,5 @@
     <a href="https://www.facebook.com/share/1FSMrqZEUP/" target="_blank" rel="noopener">Síguenos en Facebook</a>
   </footer>
 
-  <!-- BOTÓN FLOTANTE DE WHATSAPP (siempre visible al bajar) -->
-  <a class="whatsapp-flotante" href="#pedir" aria-label="Pedir servicio por WhatsApp">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5l-.6-.3z"/></svg>
-    <span>Pedir servicio</span>
-  </a>
-
-  <script src="app.js"></script>
 </body>
 </html>

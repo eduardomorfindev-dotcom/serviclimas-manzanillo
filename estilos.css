@@ -69,111 +69,10 @@ main h2 { font-size: 32px; margin-bottom: 22px; }
 /* PIE DE PÁGINA */
 footer {
   display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
-  padding: 24px max(48px, calc(50vw - 560px)) 96px;
+  padding: 24px max(48px, calc(50vw - 560px));
   font-weight: 600;
 }
 footer a { color: #1b3a9e; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-
-/* SECCIONES NUEVAS: medidas comunes */
-.garantia, .lista, .nosotros, .practico, .preguntas { padding: 52px max(48px, calc(50vw - 560px)); }
-.garantia h2, .lista h2, .nosotros h2, .practico h2, .preguntas h2 { font-size: 32px; margin-bottom: 18px; }
-.etiqueta { font-size: 14px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #ffb61e; margin-bottom: 10px; }
-
-/* PROMOCIÓN Y GARANTÍA */
-.garantia { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; background: #f2f5fc; }
-.promo { background: #1b3a9e; color: white; border-radius: 18px; padding: 34px; }
-.promo h2 { font-size: 34px; }
-.promo p { margin-bottom: 22px; }
-.promo .etiqueta { margin-bottom: 10px; }
-.promo .grande { font-size: 24px; font-weight: 750; color: #ffb61e; margin: 4px 0 14px; }
-.condiciones { background: white; border: 1px solid #d3dbee; border-radius: 18px; padding: 30px; }
-.condiciones h3 { font-size: 22px; margin-bottom: 14px; }
-.condiciones ul, .practico ul { padding-left: 20px; display: grid; gap: 10px; }
-.condiciones .nota { margin-top: 16px; font-weight: 650; color: #1b3a9e; }
-
-/* SERVICIOS DETALLADOS */
-.servicios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.servicios div { border: 1px solid #d3dbee; border-radius: 14px; padding: 20px; }
-.servicios h3 { font-size: 19px; margin-bottom: 8px; }
-.servicios p { font-size: 15px; }
-
-/* QUIÉNES SOMOS */
-.nosotros { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; background: #11246f; color: white; }
-.nosotros p { margin-bottom: 14px; max-width: 620px; }
-.datos { list-style: none; padding: 0; display: grid; gap: 14px; }
-.datos li { background: #1b3a9e; border-radius: 14px; padding: 18px 20px; }
-.datos strong { display: block; font-size: 19px; color: #ffb61e; }
-
-/* DATOS PRÁCTICOS */
-.practico { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-.practico a { color: #1b3a9e; text-decoration: underline; }
-.mapa { width: 100%; height: 300px; border: 0; border-radius: 14px; }
-
-/* PREGUNTAS FRECUENTES */
-.preguntas { background: #f2f5fc; }
-.preguntas details { background: white; border: 1px solid #d3dbee; border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; max-width: 820px; }
-.preguntas summary { font-weight: 700; cursor: pointer; }
-.preguntas details p { margin-top: 10px; }
-
-/* FORMULARIO PARA PEDIR SERVICIO */
-[hidden] { display: none !important; }
-.pedir { padding: 52px max(48px, calc(50vw - 560px)); background: #f2f5fc; }
-.pedir h2 { font-size: 32px; }
-.pedir .sub { font-size: 19px; margin: 6px 0 18px; }
-.elige { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 820px; }
-.opcion {
-  font: inherit; text-align: left; cursor: pointer; border: 0;
-  background: #1b3a9e; color: white; border-radius: 16px; padding: 22px 24px;
-  font-size: 22px; font-weight: 780;
-}
-.opcion small { display: block; font-size: 15px; font-weight: 400; opacity: .85; margin-top: 4px; }
-.opcion:hover { background: #11246f; }
-#formulario { background: white; border: 1px solid #d3dbee; border-radius: 18px; padding: 28px; max-width: 820px; }
-.tipo-elegido { font-weight: 750; color: #1b3a9e; margin-bottom: 16px; }
-#cambiar { font: inherit; font-size: 15px; font-weight: 700; background: white; border: 1.5px solid #1b3a9e; color: #1b3a9e; border-radius: 20px; padding: 8px 14px; cursor: pointer; margin: 6px 0 0 8px; }
-.solo-empresa { display: none; }
-.es-empresa .solo-empresa { display: block; }
-.fila { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
-.es-empresa .fila { grid-template-columns: 1fr 1fr; }
-#formulario label, #formulario legend { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
-#formulario input[type="text"] {
-  width: 100%; font: inherit; color: #14204a;
-  border: 1.5px solid #c5cfe6; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
-}
-#formulario input[type="text"]:focus { outline: 3px solid #1b3a9e33; border-color: #1b3a9e; }
-#formulario input.con-error { border-color: #c62828; margin-bottom: 4px; }
-.error { color: #c62828; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
-.error:empty { display: none; }
-.obligatorio { color: #c62828; }
-.opcional { font-weight: 400; color: #5b6688; font-size: 14px; }
-fieldset { border: 0; padding: 0; margin: 0 0 16px; }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.chips label { margin: 0 !important; font-weight: 400 !important; cursor: pointer; }
-.chips input { position: absolute; opacity: 0; }
-.chips span { display: block; border: 1.5px solid #c5cfe6; border-radius: 10px; padding: 11px 16px; }
-.chips input:checked + span { border-color: #1b3a9e; background: #eef2fc; font-weight: 700; }
-.chips input:focus-visible + span { outline: 3px solid #1b3a9e; outline-offset: 2px; }
-.enviar {
-  width: 100%; font: inherit; font-size: 19px; font-weight: 750; cursor: pointer;
-  background: #25d366; color: white; border: 0; border-radius: 30px; padding: 16px; margin-top: 4px;
-}
-.enviar:hover { background: #1ebe5a; }
-.zonas { font-weight: 650; color: #1b3a9e; margin-top: 6px; }
-.aviso-enviar { text-align: center; font-weight: 700; margin-top: 10px; }
-.sin-whatsapp { text-align: center; font-size: 15px; margin-top: 8px; }
-.sin-whatsapp a { color: #1b3a9e; font-weight: 750; text-decoration: underline; }
-.privacidad { text-align: center; font-size: 14px; color: #5b6688; margin-top: 12px; }
-
-/* BOTÓN FLOTANTE DE WHATSAPP */
-.whatsapp-flotante {
-  position: fixed; right: 20px; bottom: 20px; z-index: 50;
-  display: flex; align-items: center; gap: 8px;
-  background: #25d366; color: white; font-weight: 750;
-  padding: 14px 20px; border-radius: 40px;
-  box-shadow: 0 6px 18px rgba(0,0,0,.25);
-}
-.whatsapp-flotante svg { width: 26px; height: 26px; }
-.whatsapp-flotante:hover { background: #1ebe5a; }
 
 /* PANTALLA MEDIANA */
 @media (max-width: 960px) {
@@ -183,8 +82,6 @@ fieldset { border: 0; padding: 0; margin: 0 0 16px; }
   #equipos img { object-fit: contain; }
   .portada .texto { padding-right: 45%; }
   .portada .telefono { display: block; margin: 16px 0 0; }
-  .garantia, .nosotros, .practico { grid-template-columns: 1fr; }
-  .servicios { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* CELULAR */
@@ -212,17 +109,5 @@ fieldset { border: 0; padding: 0; margin: 0 0 16px; }
   .empresas { display: block; padding: 26px 18px; }
   .empresas .boton { margin-top: 16px; }
 
-  footer { padding: 22px 18px 96px; }
-
-  .garantia, .lista, .nosotros, .practico, .preguntas { padding: 34px 18px; }
-  .garantia h2, .lista h2, .nosotros h2, .practico h2, .preguntas h2 { font-size: 26px; }
-  .promo { padding: 24px; }
-  .promo h2 { font-size: 27px; }
-  .condiciones { padding: 22px; }
-  .servicios { grid-template-columns: 1fr; }
-  .pedir { padding: 34px 18px; }
-  .pedir h2 { font-size: 26px; }
-  .elige, .es-empresa .fila { grid-template-columns: 1fr; }
-  #formulario { padding: 20px; }
-  .whatsapp-flotante { right: 14px; bottom: 14px; padding: 12px 18px; }
+  footer { padding: 22px 18px; }
 }
