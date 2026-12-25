@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="imagenes/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="imagenes/icono.png">
-  <link rel="stylesheet" href="estilos.css?v=2">
-  <link rel="stylesheet" href="catalogo.css?v=2">
+  <link rel="stylesheet" href="estilos.css?v=3">
+  <link rel="stylesheet" href="catalogo.css?v=3">
 </head>
 <body>
 
@@ -36,6 +36,9 @@
     <label class="oculto" for="buscar">Buscar pieza</label>
     <input id="buscar" type="search" placeholder="Busca: capacitor, timer, empaque..." autocomplete="off">
   </section>
+
+  <!-- BOTONES PARA BRINCAR A CADA GRUPO (los llena catalogo.js) -->
+  <nav class="grupos" id="grupos" aria-label="Grupos de refacciones"></nav>
 
   <!-- PIEZAS (las llena catalogo.js) -->
   <main id="catalogo"></main>
@@ -60,6 +63,7 @@
   <footer>
     <p>ServiClimas Manzanillo</p>
     <p>Servicio en Manzanillo, Colima</p>
+    <p class="horario-pie">Lunes a viernes de 9 a 6, sábado de 9 a 2. Domingo solo emergencias.</p>
     <a href="https://www.facebook.com/share/1FSMrqZEUP/" target="_blank" rel="noopener">Síguenos en Facebook</a>
     <a href="aviso.html">Aviso de privacidad</a>
     <small class="credito">Las fotos son de referencia; la pieza puede variar. Fotos recortadas, de Wikimedia Commons:
@@ -76,8 +80,8 @@
     <span>Preguntar por WhatsApp</span>
   </button>
 
-  <script src="formulario.js?v=2"></script>
-  <script src="catalogo.js?v=2"></script>
-  <script src="flotante.js?v=2"></script>
+  <script src="formulario.js?v=3"></script>
+  <script src="catalogo.js?v=3"></script>
+  <script src="flotante.js?v=3"></script>
 </body>
 </html>

@@ -55,3 +55,7 @@
   .otro-equipo h3, .explicacion { grid-column: 1 / -1; }
   .explicacion { margin-bottom: 0; }
 }
+
+/* GARANTÍA */
+.garantia { background: #e8effc; padding: 14px max(48px, calc(50vw - 560px)); }
+@media (max-width: 700px) { .garantia { padding: 14px 18px; } }

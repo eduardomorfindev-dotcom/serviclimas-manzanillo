@@ -64,3 +64,17 @@ main h2:first-child { margin-top: 0; }
   .preguntar { grid-template-columns: 1fr; gap: 20px; padding: 30px 18px; }
   .preguntar h2 { font-size: 27px; }
 }
+
+/* BOTONES PARA BRINCAR A CADA GRUPO (se quedan arriba al bajar) */
+.grupos {
+  position: sticky; top: 0; z-index: 10; display: flex; gap: 8px; overflow-x: auto;
+  background: white; border-bottom: 1px solid #d3dbee; padding: 10px max(48px, calc(50vw - 560px));
+}
+.grupos button {
+  flex: none; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+  color: #1b3a9e; background: #e8effc; border: 0; border-radius: 22px; padding: 11px 16px;
+}
+.grupos button:hover { background: #d5e1fa; }
+.grupos button:focus-visible { outline-offset: -3px; }
+#catalogo h2 { scroll-margin-top: 82px; }
+@media (max-width: 700px) { .grupos { padding: 10px 18px; } }

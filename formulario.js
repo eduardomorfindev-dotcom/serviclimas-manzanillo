@@ -41,7 +41,7 @@ document.body.insertAdjacentHTML("beforeend", `
         </div>
       </div>
       <p class="error" id="error-dia" aria-live="polite"></p>
-      <p class="nota">Te confirmamos el día y la hora por WhatsApp.</p>
+      <p class="nota">Lunes a viernes de 9 a 6, sábado de 9 a 2. Domingo solo emergencias. Te confirmamos por WhatsApp.</p>
 
       <label class="urgente" for="urgente">
         <input id="urgente" type="checkbox">
@@ -77,19 +77,45 @@ let botonQueAbrio = null;
 //   lineas:  lo que dirá el mensaje de WhatsApp
 //   resumen: lo que escogió el cliente, para que lo vea en el formulario (se puede quitar)
 function abrirFormulario(tipo, lineas, resumen) {
+  // Si es un pedido distinto, se borra lo urgente y la cita del anterior
+  if (pedidoActual && pedidoActual.lineas.join() !== lineas.join()) {
+    urgente.checked = false;
+    dia.value = "";
+    horario.value = "";
+    mostrarError(dia, "");
+  }
   pedidoActual = { tipo, lineas };
   botonQueAbrio = document.activeElement;
   document.getElementById("titulo-formulario").textContent = TITULOS[tipo];
   document.getElementById("pedido").textContent = resumen || "";
+  fijarFondo(true);
   ventana.hidden = false;
   ventana.scrollTop = 0;
+  // Se agrega un paso al historial, para que "atrás" cierre el formulario y no la página
+  history.pushState({ formulario: true }, "");
   nombre.focus();
+}
+
+// Mientras el formulario está abierto, lo de atrás no se mueve ni se puede tocar
+function fijarFondo(fijo) {
+  document.body.style.paddingRight = fijo ? window.innerWidth - document.documentElement.clientWidth + "px" : "";
+  document.body.style.overflow = fijo ? "hidden" : "";
+  [...document.body.children].forEach(e => { if (e !== ventana) e.inert = fijo; });
+}
+function ocultarFormulario() {
+  if (ventana.hidden) return;
+  ventana.hidden = true;
+  fijarFondo(false);
+  if (botonQueAbrio) botonQueAbrio.focus({ preventScroll: true });
 }
 function cerrarFormulario() {
   if (ventana.hidden) return;
-  ventana.hidden = true;
-  if (botonQueAbrio) botonQueAbrio.focus();
+  ocultarFormulario();
+  if (history.state && history.state.formulario) history.back();
 }
+window.addEventListener("popstate", ocultarFormulario);
+// Si recargan la página con el formulario abierto, se quita esa marca
+if (history.state && history.state.formulario) history.replaceState(null, "");
 
 // Botones que abren el formulario: llevan data-tipo y data-mensaje en el HTML
 document.querySelectorAll("[data-tipo]").forEach(boton => {
@@ -104,8 +130,14 @@ function mostrarError(campo, texto) {
   document.getElementById("error-" + campo.id).textContent = texto;
   campo.classList.toggle("con-error", texto !== "");
 }
-nombre.addEventListener("input", () => mostrarError(nombre, ""));
-domicilio.addEventListener("input", () => mostrarError(domicilio, ""));
+// Recuerda nombre y domicilio al cambiar de página. Se borran al cerrar la pestaña.
+[nombre, domicilio].forEach(campo => {
+  try { campo.value = sessionStorage.getItem(campo.id) || ""; } catch (e) {}
+  campo.addEventListener("input", () => {
+    mostrarError(campo, "");
+    try { sessionStorage.setItem(campo.id, campo.value); } catch (e) {}
+  });
+});
 
 // CITA: solo de hoy en adelante
 const dia = document.getElementById("dia");
@@ -115,7 +147,7 @@ function fechaDeHoy() {
   return f.getFullYear() + "-" + String(f.getMonth() + 1).padStart(2, "0") + "-" + String(f.getDate()).padStart(2, "0");
 }
 dia.min = fechaDeHoy();
-dia.addEventListener("input", () => mostrarError(dia, ""));
+[dia, horario, urgente].forEach(campo => campo.addEventListener("input", () => mostrarError(dia, "")));
 
 // UBICACIÓN: el navegador le pide permiso al cliente
 const botonUbicacion = document.getElementById("usar-ubicacion");
@@ -151,20 +183,30 @@ formulario.addEventListener("submit", e => {
   const d = domicilio.value.trim();
   let falta = false;
 
-  // Nombre: al menos 3 letras
-  if (n.length < 3) {
+  // Nombre: al menos 2 letras (no solo números o puntos)
+  if ((n.match(/\p{L}/gu) || []).length < 2) {
     mostrarError(nombre, "Escribe tu nombre para continuar.");
     falta = true;
   }
-  // Domicilio: debe tener calle (letras) y número
-  if (d.length < 8 || !/[0-9]/.test(d) || !/[a-záéíóúñ]{3,}/i.test(d)) {
-    mostrarError(domicilio, "Escribe tu calle y número para continuar.");
+  // Domicilio: al menos 2 palabras. El número no es obligatorio, porque hay "s/n", hoteles y referencias
+  if (d.length < 8 || d.split(/\s+/).length < 2 || (d.match(/\p{L}/gu) || []).length < 4) {
+    mostrarError(domicilio, "Escribe tu calle, número y colonia, o una referencia.");
     falta = true;
   }
   // Día: si lo escoge, que no sea uno que ya pasó
   if (dia.value && dia.value < fechaDeHoy()) {
     mostrarError(dia, "Escoge un día de hoy en adelante.");
     falta = true;
+  }
+  // Horario: domingo y sábado en la tarde, solo si es urgente
+  else if (dia.value && !urgente.checked) {
+    const numero = new Date(dia.value + "T12:00").getDay(); // 0 es domingo, 6 es sábado
+    const cerrado = numero === 0 ? "El domingo solo atendemos emergencias. Escoge otro día o marca “Es urgente”."
+      : numero === 6 && horario.value === "Por la tarde" ? "El sábado atendemos de 9 a 2. Escoge otra hora o marca “Es urgente”." : "";
+    if (cerrado) {
+      mostrarError(dia, cerrado);
+      falta = true;
+    }
   }
   if (falta) {
     formulario.querySelector(".con-error").focus();

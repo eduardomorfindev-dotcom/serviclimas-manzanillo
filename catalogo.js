@@ -1,61 +1,63 @@
 // CATÁLOGO DE REFACCIONES
 // Para agregar una pieza: copia un renglón y cambia el nombre.
 //   medidas: las opciones que puede escoger el cliente (se puede quitar)
+//   tambien: otras palabras con las que la buscan (el cliente no las ve; se puede quitar)
 //   foto:    el nombre del archivo que está en imagenes/piezas (se puede quitar)
 
 const CATALOGO = [
   { grupo: "Arranque del compresor", piezas: [
-    { nombre: "Relay PTC", medidas: ["1 terminal", "2 terminales", "3 terminales", "4 terminales"] },
-    { nombre: "Protector térmico (Klixon)", medidas: ["1/8 HP", "1/6 HP", "1/5 HP", "1/4 HP"] },
-    { nombre: "Capacitor de marcha", medidas: ["12 uF", "15 uF"] },
-    { nombre: "Kit de arranque 3 en 1", medidas: ["RCO410", "RCO810"] },
+    { nombre: "Relay PTC", tambien: "relevador relé relevo arrancador", medidas: ["1 terminal", "2 terminales", "3 terminales", "4 terminales"] },
+    { nombre: "Protector térmico (Klixon)", tambien: "relevador térmico clixon", medidas: ["1/8 HP", "1/6 HP", "1/5 HP", "1/4 HP"] },
+    { nombre: "Capacitor de marcha", tambien: "condensador eléctrico arranque", medidas: ["12 uF", "15 uF"] },
+    { nombre: "Kit de arranque 3 en 1", tambien: "relevador capacitor", medidas: ["RCO410", "RCO810"] },
   ]},
   { grupo: "Compresores", piezas: [
-    { nombre: "Compresor hermético", medidas: ["1/8 HP", "1/6 HP", "1/5 HP", "1/4 HP"], foto: "compresor-hermetico.jpg" },
-    { nombre: "Compresor Inverter" },
+    { nombre: "Compresor hermético", tambien: "motor bomba", medidas: ["1/8 HP", "1/6 HP", "1/5 HP", "1/4 HP"], foto: "compresor-hermetico.jpg" },
+    { nombre: "Compresor Inverter", tambien: "motor bomba" },
   ]},
   { grupo: "Tarjetas", piezas: [
-    { nombre: "Tarjeta principal Mabe" },
-    { nombre: "Tarjeta inversora (Inverter)" },
-    { nombre: "Tarjeta display / interfaz de usuario" },
+    { nombre: "Tarjeta principal Mabe", tambien: "placa módulo electrónica" },
+    { nombre: "Tarjeta inversora (Inverter)", tambien: "placa módulo electrónica" },
+    { nombre: "Tarjeta display / interfaz de usuario", tambien: "placa pantalla botones" },
   ]},
   { grupo: "Temperatura y deshielo", piezas: [
-    { nombre: "Termostato mecánico de bulbo", foto: "termostato-bulbo.jpg" },
-    { nombre: "Termostato para refrigerador 2 puertas" },
-    { nombre: "Timer de deshielo", medidas: ["6 horas", "8 horas", "12 horas"], foto: "timer-deshielo.jpg" },
-    { nombre: "Bimetálico de deshielo", medidas: ["L50", "L60"] },
-    { nombre: "Fusible térmico", medidas: ["72 °C", "77 °C"] },
+    { nombre: "Termostato mecánico de bulbo", tambien: "control de temperatura perilla", foto: "termostato-bulbo.jpg" },
+    { nombre: "Termostato para refrigerador 2 puertas", tambien: "control de temperatura perilla" },
+    { nombre: "Timer de deshielo", tambien: "reloj temporizador", medidas: ["6 horas", "8 horas", "12 horas"], foto: "timer-deshielo.jpg" },
+    { nombre: "Bimetálico de deshielo", tambien: "termo", medidas: ["L50", "L60"] },
+    { nombre: "Fusible térmico", tambien: "termofusible", medidas: ["72 °C", "77 °C"] },
     { nombre: "Resistencia de deshielo de tubo de cristal" },
     { nombre: "Resistencia de deshielo de aluminio" },
     { nombre: "Sensor de temperatura (termistor NTC)", medidas: ["2k", "5k", "10k"], foto: "sensor-ntc.jpg" },
     { nombre: "Sensor de deshielo" },
   ]},
   { grupo: "Ventilación", piezas: [
-    { nombre: "Motor ventilador de evaporador", medidas: ["110V", "12V DC"] },
-    { nombre: "Motor ventilador de condensador" },
-    { nombre: "Aspa de ventilador de evaporador" },
+    { nombre: "Motor ventilador de evaporador", tambien: "abanico", medidas: ["110V", "12V DC"] },
+    { nombre: "Motor ventilador de condensador", tambien: "abanico" },
+    { nombre: "Aspa de ventilador de evaporador", tambien: "hélice abanico" },
     { nombre: "Damper mecánico (compuerta termostática)" },
     { nombre: "Damper motorizado (electrónico)" },
   ]},
   { grupo: "Puerta y luz", piezas: [
-    { nombre: "Switch de puerta (pulsador)" },
-    { nombre: "Foco de refrigerador", medidas: ["E14", "E17", "Tira LED"] },
-    { nombre: "Socket / portalámparas" },
-    { nombre: "Empaque magnético de puerta (burlete)" },
+    { nombre: "Switch de puerta (pulsador)", tambien: "interruptor botón apagador" },
+    { nombre: "Foco de refrigerador", tambien: "bombilla lámpara luz", medidas: ["E14", "E17", "Tira LED"] },
+    { nombre: "Socket / portalámparas", tambien: "foco" },
+    { nombre: "Empaque magnético de puerta (burlete)", tambien: "goma hule liga sello" },
     { nombre: "Bisagra de puerta", medidas: ["Superior", "Central", "Inferior"] },
   ]},
   { grupo: "Cobre, agua y hielo", piezas: [
-    { nombre: "Filtro deshidratador de cobre", medidas: ["10 g", "15 g"] },
-    { nombre: "Tubo capilar de cobre", medidas: ['0.031"', '0.036"'] },
-    { nombre: "Válvula de servicio (pivote Schrader)" },
-    { nombre: "Charola de evaporación de agua" },
-    { nombre: "Manguera o ducto de drenaje" },
-    { nombre: "Válvula solenoide de agua (despachador / fábrica de hielo)" },
-    { nombre: "Fábrica de hielo (Ice Maker)", foto: "fabrica-de-hielo.jpg" },
+    { nombre: "Filtro deshidratador de cobre", tambien: "secador", medidas: ["10 g", "15 g"] },
+    { nombre: "Tubo capilar de cobre", tambien: "tubería", medidas: ['0.031"', '0.036"'] },
+    { nombre: "Válvula de servicio (pivote Schrader)", tambien: "gusanillo carga" },
+    { nombre: "Charola de evaporación de agua", tambien: "bandeja" },
+    { nombre: "Manguera o ducto de drenaje", tambien: "desagüe" },
+    { nombre: "Válvula solenoide de agua (despachador / fábrica de hielo)", tambien: "electroválvula" },
+    { nombre: "Fábrica de hielo (Ice Maker)", tambien: "hielera", foto: "fabrica-de-hielo.jpg" },
   ]},
 ];
 
 const catalogo = document.getElementById("catalogo");
+const grupos = document.getElementById("grupos");
 const buscar = document.getElementById("buscar");
 const pieza = document.getElementById("pieza");
 const aparato = document.getElementById("aparato");
@@ -110,18 +112,29 @@ function dibujarPieza(p) {
 
 // Dibuja todo, o solo lo que buscó el cliente
 function dibujar() {
-  const palabras = simple(buscar.value).split(/\s+/).filter(Boolean);
+  // "empaques" también encuentra "empaque"
+  const palabras = simple(buscar.value).split(/\s+/).filter(Boolean).map(w => w.length > 4 ? w.replace(/e?s$/, "") : w);
   catalogo.replaceChildren();
+  grupos.replaceChildren();
   CATALOGO.forEach(g => {
     const encontradas = g.piezas.filter(p => {
-      const texto = simple([g.grupo, p.nombre, ...(p.medidas || [])].join(" "));
+      const texto = simple([g.grupo, p.nombre, p.tambien || "", ...(p.medidas || [])].join(" "));
       return palabras.every(w => texto.includes(w));
     });
     if (!encontradas.length) return;
     const lista = crear("div", "piezas");
     lista.append(...encontradas.map(dibujarPieza));
-    catalogo.append(crear("h2", "", g.grupo), lista);
+    const titulo = crear("h2", "", g.grupo);
+    catalogo.append(titulo, lista);
+
+    // Botón para brincar a este grupo
+    const brinco = crear("button", "", g.grupo);
+    brinco.type = "button";
+    brinco.addEventListener("click", () => titulo.scrollIntoView());
+    grupos.append(brinco);
   });
+
+  grupos.hidden = grupos.children.length < 2;
 
   // No hubo resultados: lo mandamos a preguntar
   if (!catalogo.children.length) {

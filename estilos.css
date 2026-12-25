@@ -253,8 +253,90 @@ footer { padding-bottom: 96px; }
 
 /* BOTONES QUE ABREN EL FORMULARIO (se ven igual que los enlaces) */
 button.tarjeta { font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; align-content: start; }
+@media (min-width: 701px) { button.tarjeta { display: flex; flex-direction: column; align-items: flex-start; } }
 button.boton { font-family: inherit; line-height: inherit; border: 0; cursor: pointer; }
 @media (max-width: 700px) { button.boton { width: 100%; } }
 .otro button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 button:focus-visible { outline: 3px solid #1b3a9e; outline-offset: 3px; }
 .preguntar .otro button:focus-visible, .empresas button:focus-visible { outline-color: #ffb61e; }
+
+/* EXPERIENCIA Y GARANTÍA */
+.confianza { padding: 0 max(48px, calc(50vw - 560px)) 44px; }
+.confianza h2 { font-size: 32px; margin-bottom: 18px; }
+.confianza ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.confianza li { border-top: 4px solid #1b3a9e; padding-top: 14px; }
+.confianza strong { display: block; font-size: 36px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: #1b3a9e; margin-bottom: 4px; }
+@media (max-width: 700px) {
+  .confianza { padding: 0 18px 30px; }
+  .confianza h2 { font-size: 27px; }
+  .confianza ul { grid-template-columns: 1fr; gap: 16px; }
+  .confianza strong { font-size: 30px; }
+}
+
+/* NUESTRO TRABAJO: una foto grande y cuatro chicas */
+.trabajos { padding: 0 max(48px, calc(50vw - 560px)) 44px; }
+.trabajos h2 { font-size: 32px; margin-bottom: 18px; }
+.galeria { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 20px; }
+.galeria figure { display: flex; flex-direction: column; min-width: 0; }
+.galeria figure:first-child { grid-row: span 2; }
+.galeria img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.galeria figure:first-child img { flex: 1; min-height: 0; height: 0; aspect-ratio: auto; object-position: center 70%; }
+.galeria figcaption { margin-top: 8px; font-size: 15px; font-weight: 600; }
+@media (max-width: 700px) {
+  .trabajos { padding: 0 18px 30px; }
+  .trabajos h2 { font-size: 27px; margin-bottom: 14px; }
+  .galeria { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .galeria figure:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .galeria figure:first-child img { flex: none; height: auto; aspect-ratio: 1 / 1; }
+}
+
+/* HORARIO */
+.horario { padding: 0 max(48px, calc(50vw - 560px)) 44px; }
+.horario h2 { font-size: 32px; margin-bottom: 14px; }
+.horario dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.horario dt { font-weight: 700; }
+.horario dd { margin: 2px 0 0; font-size: 20px; }
+.horario-pie { flex-basis: 100%; order: 1; font-weight: 400; }
+footer .credito { order: 2; }
+@media (max-width: 700px) {
+  .horario { padding: 0 18px 30px; }
+  .horario h2 { font-size: 27px; }
+  .horario dl { grid-template-columns: 1fr; gap: 0; }
+  .horario dl div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #d3dbee; padding: 10px 0; }
+  .horario dd { margin: 0; font-size: 17px; }
+}
+
+/* RESEÑAS */
+.resenas {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start;
+  background: #e8effc; padding: 40px max(48px, calc(50vw - 560px)); margin-bottom: 40px;
+}
+.resenas h2 { font-size: 32px; margin-bottom: 10px; }
+.resenas form { background: white; border-radius: 16px; padding: 24px; }
+.resenas fieldset { border: 0; padding: 0; margin-bottom: 14px; }
+.resenas legend, .resenas form > label { display: block; padding: 0; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.estrellas { display: flex; align-items: center; }
+.estrellas label { position: relative; cursor: pointer; font-size: 42px; line-height: 1; padding-right: 6px; color: #b4bfd8; }
+.estrellas input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+/* Se pinta la estrella escogida y todas las de antes */
+.estrellas label:has(input:checked), .estrellas label:has(~ label input:checked) { color: #f5a300; }
+.estrellas label:has(input:focus-visible) { outline: 3px solid #1b3a9e; border-radius: 8px; }
+.estrellas output { margin-left: 8px; font-weight: 700; }
+.resenas input[type=text], .resenas textarea {
+  display: block; width: 100%; font: inherit; color: #14204a; background: white; resize: vertical;
+  border: 1.5px solid #c5cfe6; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
+}
+.resenas input[type=text]:focus, .resenas textarea:focus { outline: 3px solid #1b3a9e33; border-color: #1b3a9e; }
+.resenas form > .permiso { display: flex; align-items: center; gap: 10px; font-weight: 400; margin-bottom: 14px; cursor: pointer; }
+.permiso input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #1b3a9e; }
+.resenas ul { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 14px; }
+.resenas li { background: white; border-radius: 14px; padding: 18px; overflow-wrap: anywhere; }
+.puntos { color: #b36b00; font-size: 20px; letter-spacing: 2px; }
+.resenas li p { margin: 4px 0 8px; }
+.resenas li strong { font-size: 15px; }
+@media (max-width: 700px) {
+  .resenas { grid-template-columns: 1fr; gap: 18px; padding: 30px 18px; margin-bottom: 30px; }
+  .resenas h2 { font-size: 27px; }
+  .resenas form { padding: 20px; }
+  .estrellas { flex-wrap: wrap; }
+}
