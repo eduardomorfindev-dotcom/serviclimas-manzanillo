@@ -30,6 +30,43 @@ function mostrarError(campo, texto) {
 nombre.addEventListener("input", () => mostrarError(nombre, ""));
 domicilio.addEventListener("input", () => mostrarError(domicilio, ""));
 
+// CITA: solo de hoy en adelante
+const dia = document.getElementById("dia");
+const horario = document.getElementById("horario");
+function fechaDeHoy() {
+  const f = new Date();
+  return f.getFullYear() + "-" + String(f.getMonth() + 1).padStart(2, "0") + "-" + String(f.getDate()).padStart(2, "0");
+}
+dia.min = fechaDeHoy();
+dia.addEventListener("input", () => mostrarError(dia, ""));
+
+// UBICACIÓN: el navegador le pide permiso al cliente
+const botonUbicacion = document.getElementById("usar-ubicacion");
+const notaUbicacion = document.getElementById("nota-ubicacion");
+let ubicacion = "";
+botonUbicacion.addEventListener("click", () => {
+  const fallo = () => {
+    ubicacion = "";
+    botonUbicacion.disabled = false;
+    botonUbicacion.classList.remove("lista");
+    botonUbicacion.textContent = "Agregar mi ubicación (opcional)";
+    notaUbicacion.textContent = "No se pudo obtener. No pasa nada: puedes mandarla después por WhatsApp.";
+  };
+  if (!navigator.geolocation) return fallo();
+  botonUbicacion.disabled = true;
+  botonUbicacion.textContent = "Buscando tu ubicación...";
+  notaUbicacion.textContent = "";
+  navigator.geolocation.getCurrentPosition(posicion => {
+    const { latitude, longitude, accuracy } = posicion.coords;
+    const aproximada = accuracy > 200;
+    ubicacion = "https://www.google.com/maps?q=" + latitude.toFixed(6) + "," + longitude.toFixed(6) + (aproximada ? " (aproximada)" : "");
+    botonUbicacion.disabled = false;
+    botonUbicacion.classList.add("lista");
+    botonUbicacion.textContent = "✓ Ubicación agregada";
+    notaUbicacion.textContent = aproximada ? "Es aproximada. Revisa que tu domicilio esté completo." : "";
+  }, fallo, { enableHighAccuracy: true, timeout: 15000 });
+});
+
 // Revisar y mandar a WhatsApp
 formulario.addEventListener("submit", e => {
   e.preventDefault();
@@ -47,19 +84,32 @@ formulario.addEventListener("submit", e => {
     mostrarError(domicilio, "Escribe tu calle y número para continuar.");
     falta = true;
   }
+  // Día: si lo escoge, que no sea uno que ya pasó
+  if (dia.value && dia.value < fechaDeHoy()) {
+    mostrarError(dia, "Escoge un día de hoy en adelante.");
+    falta = true;
+  }
   if (falta) {
     formulario.querySelector(".con-error").focus();
     return;
   }
 
-  const mensaje = [
+  const lineas = [
     // Etiqueta para saber que el mensaje viene de la página
     urgente.checked ? "*PÁGINA WEB - URGENTE*" : "*PÁGINA WEB - SERVICIO*",
     "Hola, necesito un servicio.",
     "Nombre: " + n,
     "Domicilio: " + d,
-    "Te mando mi ubicación en un momento."
-  ].join("\n");
+    ubicacion ? "Ubicación: " + ubicacion : "Te mando mi ubicación en un momento."
+  ];
+  // Si escogió día u hora, se agrega al mensaje
+  if (dia.value || horario.value) {
+    const fecha = dia.value
+      ? new Date(dia.value + "T12:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" })
+      : "";
+    lineas.push("Me gustaría la visita: " + [fecha, (horario.value || "A cualquier hora").toLowerCase()].filter(Boolean).join(", "));
+  }
+  const mensaje = lineas.join("\n");
 
   // Abre WhatsApp en la misma pestaña (funciona también dentro de Facebook e Instagram)
   window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje);
