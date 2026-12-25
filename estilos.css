@@ -111,3 +111,48 @@ footer a { color: #1b3a9e; font-weight: 700; text-decoration: underline; text-un
 
   footer { padding: 22px 18px; }
 }
+
+/* BOTÓN FLOTANTE: SERVICIO DE EMERGENCIA */
+.emergencia {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50;
+  display: flex; align-items: center; gap: 10px;
+  font: inherit; font-weight: 750; font-size: 17px; cursor: pointer;
+  background: #25d366; color: white; border: 0;
+  padding: 14px 22px; border-radius: 40px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+.emergencia svg { width: 26px; height: 26px; }
+.emergencia:hover { background: #1ebe5a; }
+footer { padding-bottom: 96px; }
+
+/* VENTANA CON EL FORMULARIO */
+[hidden] { display: none !important; }
+.ventana {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(10, 20, 50, .55);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.caja { position: relative; background: white; border-radius: 18px; padding: 28px; width: 100%; max-width: 440px; }
+.caja h2 { font-size: 26px; margin-bottom: 4px; padding-right: 34px; }
+.caja .sub { color: #3a4670; margin-bottom: 18px; }
+.cerrar { position: absolute; top: 12px; right: 12px; font-size: 20px; background: none; border: 0; cursor: pointer; color: #14204a; padding: 6px 10px; }
+.caja label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.caja input {
+  width: 100%; font: inherit; color: #14204a;
+  border: 1.5px solid #c5cfe6; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
+}
+.caja input:focus { outline: 3px solid #1b3a9e33; border-color: #1b3a9e; }
+.caja input.con-error { border-color: #c62828; margin-bottom: 4px; }
+.error { color: #c62828; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.error:empty { display: none; }
+.enviar {
+  width: 100%; font: inherit; font-size: 18px; font-weight: 750; cursor: pointer;
+  background: #25d366; color: white; border: 0; border-radius: 30px; padding: 15px; margin-top: 4px;
+}
+.enviar:hover { background: #1ebe5a; }
+.aviso { text-align: center; font-size: 14px; font-weight: 600; margin-top: 10px; }
+
+@media (max-width: 700px) {
+  .emergencia { right: 14px; bottom: 14px; font-size: 16px; padding: 13px 18px; }
+  footer { padding-bottom: 96px; }
+}
