@@ -386,3 +386,11 @@ main.libre { padding: 0; }
   .recientes .fotos { grid-template-columns: 1fr 1fr; gap: 14px; }
   .recientes figure:first-child { grid-column: 1 / -1; }
 }
+
+/* MANTENIMIENTO DE REFRIGERADORES (video acostado con texto al lado) */
+.recientes .promo { display: grid; grid-template-columns: 1.7fr 1fr; gap: 36px; align-items: center; }
+.recientes .promo video { aspect-ratio: 16 / 9; }
+.recientes .promo .tipo { margin: 6px 0 14px; font-weight: 600; }
+.recientes .promo .boton { margin: 20px 0 14px; }
+.recientes .promo .nota { font-size: 14px; }
+@media (max-width: 800px) { .recientes .promo { grid-template-columns: 1fr; gap: 20px; } }
