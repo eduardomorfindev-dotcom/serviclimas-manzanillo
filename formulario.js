@@ -66,7 +66,7 @@ document.body.insertAdjacentHTML("beforeend", `
       </label>
 
       <!-- AVISO DE PRIVACIDAD CORTO -->
-      <p class="privacidad"><strong>Aviso de privacidad:</strong> ServiClimas Manzanillo usa tu nombre, celular, domicilio y ubicación solo para atender tu pedido o servicio y contactarte. Tu pedido se guarda al presionar Enviar. Puedes limitar su uso por WhatsApp al 314 119 3521. <a href="aviso.html" target="_blank">Ver aviso completo</a></p>
+      <p class="privacidad"><strong>Aviso de privacidad:</strong> Servi Climas Manzanillo usa tu nombre, celular, domicilio y ubicación solo para atender tu pedido o servicio y contactarte. Tu pedido se guarda al presionar Enviar. Puedes limitar su uso por WhatsApp al 314 119 3521. <a href="aviso.html" target="_blank">Ver aviso completo</a></p>
 
       <button type="submit" class="enviar">Enviar por WhatsApp</button>
       <p class="aviso">Se abrirá WhatsApp con tu mensaje listo. Solo presiona enviar ➤</p>
