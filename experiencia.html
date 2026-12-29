@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="imagenes/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="imagenes/icono.png">
-  <link rel="stylesheet" href="estilos.css?v=10">
+  <link rel="stylesheet" href="estilos.css?v=11">
   <link rel="stylesheet" href="catalogo.css?v=7">
 </head>
 <body>
@@ -52,13 +52,23 @@
     </article>
   </section>
 
-  <!-- TRABAJO RECIENTE (para agregar otro, copia todo el article) -->
+  <!-- TRABAJOS DÍA POR DÍA (el más nuevo va arriba: copia la fecha "dia" y todo el article) -->
   <section class="trabajos recientes">
-    <h2>Trabajos recientes</h2>
+    <h2 id="dia-por-dia">Trabajos día por día</h2>
+    <p class="intro">Mira lo que vamos haciendo cada día en Manzanillo.</p>
+    <p class="dia"><time datetime="2026-12-28">Lunes 28 de diciembre</time></p>
+    <article class="promo separado">
+      <img src="imagenes/trabajos/minisplit-recamara.webp" width="1000" height="750" alt="Minisplit encendido en la pared de una recámara, arriba de una ventana">
+      <div>
+        <h3>Minisplit en una recámara</h3>
+        <p>Equipo encendido y trabajando a 19 °C.</p>
+        <button type="button" class="boton" data-tipo="SERVICIO" data-mensaje="Hola, necesito servicio para un minisplit.">Necesito servicio</button>
+      </div>
+    </article>
+    <p class="dia"><time datetime="2026-12-27">Domingo 27 de diciembre</time></p>
     <article class="separado caso">
       <div>
         <h3>Servicio de emergencia a un refrigerador</h3>
-        <p class="fecha"><time datetime="2026-12-27">27 de diciembre de 2026</time></p>
         <div class="fotos dos">
           <figure><img src="imagenes/trabajos/refrigerador-condensador.webp" width="1000" height="750" alt="Condensador de un refrigerador cubierto de polvo"><figcaption>Antes: tapado de polvo</figcaption></figure>
           <figure><img src="imagenes/trabajos/refrigerador-limpio.webp" width="1000" height="750" alt="El mismo condensador limpio, con las aletas a la vista"><figcaption>Después: condensador limpio</figcaption></figure>
@@ -76,9 +86,9 @@
         <figcaption>Mira cómo sale el polvo</figcaption>
       </figure>
     </article>
+    <p class="dia"><time datetime="2026-12-25">Viernes 25 de diciembre</time></p>
     <article>
       <h3>Reparación de tubería rota en aire de ventana</h3>
-      <p class="fecha"><time datetime="2026-12-25">25 de diciembre de 2026</time></p>
       <div class="fotos">
         <figure><img src="imagenes/trabajos/fuga-tuberia-rota.webp" width="1000" height="750" alt="Tubería de cobre rota en un aire de ventana"><figcaption>Así encontramos la tubería</figcaption></figure>
         <figure><img src="imagenes/trabajos/fuga-preparacion.webp" width="1000" height="750" alt="Tubería de cobre limpia y presentada junto al compresor"><figcaption>Tubería lista para soldar</figcaption></figure>
